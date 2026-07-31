@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>graphicVideos — motion studies and films, July 2026</title>
-<meta name="description" content="Four 10-second motion studies and two short films. Every frame and sound built in code.">
+<title>graphicVideos — motion studies, films and clips, July 2026</title>
+<meta name="description" content="Four motion studies, two short films and ten motion clips. Every frame and sound built in code.">
 <meta property="og:title" content="graphicVideos — four motion studies">
 <meta property="og:description" content="Mosaic, kinetic type, collage and op-art. July 2026.">
 <meta property="og:image" content="assets/posters/01_tessera.jpg">
@@ -48,6 +48,11 @@
              letter-spacing: .14em; text-transform: uppercase; padding-bottom: 14px; margin-bottom: 28px; border-bottom: 1px solid var(--rule); }
   .section span { color: var(--mute); font-weight: 400; }
   .section.films { margin-top: 96px; }
+  .grid.three { grid-template-columns: repeat(3, 1fr); gap: 48px 28px; }
+  .grid.three .title { font-size: 22px; }
+  .grid.three .what { font-size: 14px; }
+  .grid.three .caption { grid-template-columns: 28px 1fr auto; }
+  .tag { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); margin-top: 2px; grid-column: 2 / 4; }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 40px; }
   .study { cursor: pointer; }
   .frame { position: relative; aspect-ratio: 16 / 9; background: var(--frame); overflow: hidden; }
@@ -79,21 +84,22 @@
   .bar button { all: unset; cursor: pointer; }
   .bar button:focus-visible { outline: 1px solid #cfccc6; outline-offset: 4px; }
 
+  @media (max-width: 1100px) { .grid.three { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 760px) {
     body { padding: 32px 20px 48px; }
     header { grid-template-columns: 1fr; } .meta { text-align: left; }
     dialog { width: 94vw; }
-    .grid { grid-template-columns: 1fr; gap: 44px; }
+    .grid, .grid.three { grid-template-columns: 1fr; gap: 44px; }
   }
 </style>
 </head>
 <body>
 <header>
   <h1>graphicVideos</h1>
-  <div class="meta">Studies &amp; films<br>July 2026<br><button type="button" class="theme" id="theme" aria-label="Switch colour theme">Dark</button></div>
+  <div class="meta">Studies, films &amp; clips<br>July 2026<br><button type="button" class="theme" id="theme" aria-label="Switch colour theme">Dark</button></div>
 </header>
 
-<p class="lede">Four ten-second studies, one technique each, and two longer films. Every frame and every sound is built in code: no stock footage, no stock audio, no editing timeline.</p>
+<p class="lede">Four ten-second studies, two longer films and ten short clips. Every frame and every sound is built in code: no stock footage, no stock audio, no editing timeline.</p>
 
 <h2 class="section">Studies <span>01–04 · 10 s each</span></h2>
 
@@ -145,8 +151,82 @@
   </article>
 </main>
 
+<h2 class="section films">Clips <span>07–16 · 8–10 s each</span></h2>
+
+<main class="grid three">
+  <article class="study" tabindex="0" data-src="videos/07_dial_picker.mp4" data-title="Dial Picker">
+    <div class="frame"><img src="assets/posters/07_dial_picker.jpg" alt="Make it simpler, chosen on a spinning drum picker" loading="lazy"><video muted loop playsinline preload="none" src="videos/07_dial_picker.mp4"></video><span class="play">Play with sound</span></div>
+    <div class="caption"><span class="no">07</span><span class="title">Dial Picker</span>
+      <span class="swatches"><i style="background:#2f55ff"></i><i style="background:#151515"></i><i style="background:#ece8e1"></i></span><span class="tag">Lists &amp; pickers</span>
+      <p class="what">A drum picker spins with momentum and snaps to the right word. Every item ticks as it passes.</p></div>
+  </article>
+
+  <article class="study" tabindex="0" data-src="videos/08_phone_trio.mp4" data-title="Phone Trio">
+    <div class="frame"><img src="assets/posters/08_phone_trio.jpg" alt="Three phones showing a feed, an activity ring and a chat" loading="lazy"><video muted loop playsinline preload="none" src="videos/08_phone_trio.mp4"></video><span class="play">Play with sound</span></div>
+    <div class="caption"><span class="no">08</span><span class="title">Phone Trio</span>
+      <span class="swatches"><i style="background:#f2a541"></i><i style="background:#2e6b4f"></i><i style="background:#171614"></i></span><span class="tag">Multi-phone layouts</span>
+      <p class="what">Three phones fan in with live screens: a feed, an activity ring and a chat. Then the hero takes over.</p></div>
+  </article>
+
+  <article class="study" tabindex="0" data-src="videos/09_sticker_bomb.mp4" data-title="Sticker Bomb">
+    <div class="frame"><img src="assets/posters/09_sticker_bomb.jpg" alt="Colourful die-cut word stickers on a dark wall" loading="lazy"><video muted loop playsinline preload="none" src="videos/09_sticker_bomb.mp4"></video><span class="play">Play with sound</span></div>
+    <div class="caption"><span class="no">09</span><span class="title">Sticker Bomb</span>
+      <span class="swatches"><i style="background:#ff5a1f"></i><i style="background:#7cf2c1"></i><i style="background:#b9a8ff"></i></span><span class="tag">Kinetic type</span>
+      <p class="what">Die-cut stickers slapped down on the beat, then swept away for the last word.</p></div>
+  </article>
+
+  <article class="study" tabindex="0" data-src="videos/10_incoming_call.mp4" data-title="Incoming Call">
+    <div class="frame"><img src="assets/posters/10_incoming_call.jpg" alt="Phone call screen with a waveform and live transcript" loading="lazy"><video muted loop playsinline preload="none" src="videos/10_incoming_call.mp4"></video><span class="play">Play with sound</span></div>
+    <div class="caption"><span class="no">10</span><span class="title">Incoming Call</span>
+      <span class="swatches"><i style="background:#0e1630"></i><i style="background:#34c77b"></i><i style="background:#f0524d"></i></span><span class="tag">Screen demos</span>
+      <p class="what">A call screen rings, gets answered, and a live transcript writes itself.</p></div>
+  </article>
+
+  <article class="study" tabindex="0" data-src="videos/11_spring_wordmark.mp4" data-title="Spring Wordmark">
+    <div class="frame"><img src="assets/posters/11_spring_wordmark.jpg" alt="The kiln wordmark with a clay-coloured mark and a shop button" loading="lazy"><video muted loop playsinline preload="none" src="videos/11_spring_wordmark.mp4"></video><span class="play">Play with sound</span></div>
+    <div class="caption"><span class="no">11</span><span class="title">Spring Wordmark</span>
+      <span class="swatches"><i style="background:#c8553d"></i><i style="background:#1c1a17"></i><i style="background:#f1ece4"></i></span><span class="tag">Logo &amp; end cards</span>
+      <p class="what">Letters drop on springs, the dot bounces in and becomes the mark, and a CTA settles.</p></div>
+  </article>
+
+  <article class="study" tabindex="0" data-src="videos/12_split_flap.mp4" data-title="Split-Flap">
+    <div class="frame"><img src="assets/posters/12_split_flap.jpg" alt="Split-flap board reading GOING LIVE FRIDAY 8:00 PM" loading="lazy"><video muted loop playsinline preload="none" src="videos/12_split_flap.mp4"></video><span class="play">Play with sound</span></div>
+    <div class="caption"><span class="no">12</span><span class="title">Split-Flap</span>
+      <span class="swatches"><i style="background:#ff8a1f"></i><i style="background:#f3eedf"></i><i style="background:#1e1e1e"></i></span><span class="tag">Text reveals</span>
+      <p class="what">A departures board flips, character by character, into a launch teaser.</p></div>
+  </article>
+
+  <article class="study" tabindex="0" data-src="videos/13_film_gate.mp4" data-title="Film Gate">
+    <div class="frame"><img src="assets/posters/13_film_gate.jpg" alt="Sunset home-movie frame titled summer 98" loading="lazy"><video muted loop playsinline preload="none" src="videos/13_film_gate.mp4"></video><span class="play">Play with sound</span></div>
+    <div class="caption"><span class="no">13</span><span class="title">Film Gate</span>
+      <span class="swatches"><i style="background:#c2577a"></i><i style="background:#f39a54"></i><i style="background:#3b2b5a"></i></span><span class="tag">Overlays</span>
+      <p class="what">Super 8: a leader countdown, gate weave, dust, scratches, light leaks and a film burn.</p></div>
+  </article>
+
+  <article class="study" tabindex="0" data-src="videos/14_chalk_talk.mp4" data-title="Chalk Talk">
+    <div class="frame"><img src="assets/posters/14_chalk_talk.jpg" alt="Chalkboard reading big ideas, start small" loading="lazy"><video muted loop playsinline preload="none" src="videos/14_chalk_talk.mp4"></video><span class="play">Play with sound</span></div>
+    <div class="caption"><span class="no">14</span><span class="title">Chalk Talk</span>
+      <span class="swatches"><i style="background:#25332d"></i><i style="background:#f2f0e6"></i><i style="background:#8a9a90"></i></span><span class="tag">Hand-drawn</span>
+      <p class="what">Chalk lettering written stroke by stroke, with falling dust, an arrow and a circled word.</p></div>
+  </article>
+
+  <article class="study" tabindex="0" data-src="videos/15_charge_up.mp4" data-title="Charge Up">
+    <div class="frame"><img src="assets/posters/15_charge_up.jpg" alt="Green liquid battery with a lightning bolt" loading="lazy"><video muted loop playsinline preload="none" src="videos/15_charge_up.mp4"></video><span class="play">Play with sound</span></div>
+    <div class="caption"><span class="no">15</span><span class="title">Charge Up</span>
+      <span class="swatches"><i style="background:#22c46e"></i><i style="background:#c8ff3d"></i><i style="background:#0b0d10"></i></span><span class="tag">Ad reveals</span>
+      <p class="what">A liquid battery fills with rising bubbles, flashes at 100% and hands off to the product.</p></div>
+  </article>
+
+  <article class="study" tabindex="0" data-src="videos/16_ember_invite.mp4" data-title="Ember Invite">
+    <div class="frame"><img src="assets/posters/16_ember_invite.jpg" alt="Gold-foil save-the-date on dark green velvet" loading="lazy"><video muted loop playsinline preload="none" src="videos/16_ember_invite.mp4"></video><span class="play">Play with sound</span></div>
+    <div class="caption"><span class="no">16</span><span class="title">Ember Invite</span>
+      <span class="swatches"><i style="background:#0f2a22"></i><i style="background:#d9b56a"></i><i style="background:#efe6d4"></i></span><span class="tag">Paper reveals</span>
+      <p class="what">A paper note burns away, edge glowing, to reveal a gold-foil save-the-date.</p></div>
+  </article>
+</main>
+
 <footer>
-  <span>1920 × 1080 · 60 fps</span>
+  <span>1920 × 1080</span>
   <span>graphicVideos — 2026</span>
 </footer>
 

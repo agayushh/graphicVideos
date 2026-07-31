@@ -2,7 +2,7 @@
 
 **Watch them here → https://agayushh.github.io/graphicVideos/**
 
-Four 10-second motion studies, each one exploring a single graphic-design technique, plus two longer films.
+Four 10-second motion studies, each one exploring a single graphic-design technique, two longer films, and ten short motion clips.
 Every frame and every sound is built in code: no stock footage, no stock audio, no editing timeline.
 
 | # | Study | Technique | Palette |
@@ -14,6 +14,21 @@ Every frame and every sound is built in code: no stock footage, no stock audio, 
 
 | 05 | [**Arcline**](videos/05_arcline.mp4) | Launch film for a fictional data platform: metaballs, bento dashboard, network globe, particle logo reveal (20 s) | violet · cyan · lime |
 | 06 | [**Showreel**](videos/06_showreel.mp4) | Motion reel: kinetic type, geometry, 3D point cloud, data story, beat-cut montage (32 s) | vermilion · ink · paper |
+
+### Clips
+
+| # | Clip | Category | What happens |
+|---|------|----------|--------------|
+| 07 | [**Dial Picker**](videos/07_dial_picker.mp4) | Lists & pickers | A drum picker spins with momentum and snaps to the right word. Every item ticks as it passes. |
+| 08 | [**Phone Trio**](videos/08_phone_trio.mp4) | Multi-phone layouts | Three phones fan in with live screens: a feed, an activity ring and a chat. Then the hero takes over. |
+| 09 | [**Sticker Bomb**](videos/09_sticker_bomb.mp4) | Kinetic type | Die-cut stickers slapped down on the beat, then swept away for the last word. |
+| 10 | [**Incoming Call**](videos/10_incoming_call.mp4) | Screen demos | A call screen rings, gets answered, and a live transcript writes itself. |
+| 11 | [**Spring Wordmark**](videos/11_spring_wordmark.mp4) | Logo & end cards | Letters drop on springs, the dot bounces in and becomes the mark, and a CTA settles. |
+| 12 | [**Split-Flap**](videos/12_split_flap.mp4) | Text reveals | A departures board flips, character by character, into a launch teaser. |
+| 13 | [**Film Gate**](videos/13_film_gate.mp4) | Overlays | Super 8: a leader countdown, gate weave, dust, scratches, light leaks and a film burn. |
+| 14 | [**Chalk Talk**](videos/14_chalk_talk.mp4) | Hand-drawn | Chalk lettering written stroke by stroke, with falling dust, an arrow and a circled word. |
+| 15 | [**Charge Up**](videos/15_charge_up.mp4) | Ad reveals | A liquid battery fills with rising bubbles, flashes at 100% and hands off to the product. |
+| 16 | [**Ember Invite**](videos/16_ember_invite.mp4) | Paper reveals | A paper note burns away, edge glowing, to reveal a gold-foil save-the-date. |
 
 All four studies are 1920×1080. Tessera, Kinetic and Optics run at 60 fps; Cut & Paste runs at 24 fps, animated on twelves.
 
@@ -39,6 +54,16 @@ python3 arcline_audio.py && python3 arcline.py  # Arcline   -> arcline_video.mp4
 
 The picture is rendered silent; mux it with its .wav using ffmpeg (see the encode settings in `studies/fxlib.py`).
 
+## The clips
+
+`clips/` holds one script per clip, built on the same pipeline as the studies (`clips/kit.py` adds phones, shapes and textures):
+
+```bash
+cd clips
+python3 split_flap.py                    # writes videos/12_split_flap.mp4
+python3 ember_invite.py --stills 3,5,7   # preview frames
+```
+
 ## Render it yourself
 
 Requirements: Python 3.10+, `ffmpeg`, and the fonts URW Gothic, URW Bookman, C059, Nimbus Sans / Nimbus Sans Narrow and Courier 10 Pitch (these ship with most Linux distributions through the `fonts-urw-base35` package).
@@ -62,12 +87,17 @@ studies/
   sfx.py       small synthesiser and foley kit used for every soundtrack
   typo.py      easing curves and type-setting helpers
   tessera.py   kinetic.py   collage.py   optics.py
+clips/
+  kit.py       shared helpers for the clips (phones, shapes, noise, textures)
+  dial_picker.py  phone_trio.py  sticker_bomb.py  incoming_call.py  spring_wordmark.py
+  split_flap.py  film_gate.py  chalk_talk.py  charge_up.py  ember_invite.py
 films/
   reel.py  audio.py          the showreel and its soundtrack
   arcline.py  arcline_audio.py  the Arcline launch film and its soundtrack
 videos/
   01_tessera.mp4   02_kinetic.mp4   03_cut_and_paste.mp4   04_optics.mp4
   05_arcline.mp4   06_showreel.mp4
+  07_dial_picker.mp4 … 16_ember_invite.mp4
 index.html     the showcase page (GitHub Pages, served from main)
 assets/posters/  still frames used as video posters
 ```
