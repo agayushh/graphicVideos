@@ -8,14 +8,29 @@
 <meta property="og:title" content="graphicVideos — four motion studies">
 <meta property="og:description" content="Mosaic, kinetic type, collage and op-art. July 2026.">
 <meta property="og:image" content="assets/posters/01_tessera.jpg">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
   :root {
+    color-scheme: light;
     --paper: #f4f2ee; --ink: #141414; --mute: #8a8780; --rule: #dedad3;
+    --lede: #3b3a37; --text2: #55534f; --frame: #e6e3dd; --ring: rgba(0,0,0,.08); --backdrop: rgba(14,14,14,.94);
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
     --sans: ui-sans-serif, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #121211; --ink: #ecebe7; --mute: #8d8a84; --rule: #2b2a28;
+    --lede: #bdbab4; --text2: #a3a09a; --frame: #1d1c1b; --ring: rgba(255,255,255,.14); --backdrop: rgba(6,6,6,.96);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #121211; --ink: #ecebe7; --mute: #8d8a84; --rule: #2b2a28;
+      --lede: #bdbab4; --text2: #a3a09a; --frame: #1d1c1b; --ring: rgba(255,255,255,.14); --backdrop: rgba(6,6,6,.96);
+    }
+  }
   * { box-sizing: border-box; margin: 0; }
-  html { background: var(--paper); color: var(--ink); }
+  html { background: var(--paper); color: var(--ink); transition: background-color .25s, color .25s; }
   body { font: 15px/1.55 var(--sans); max-width: 1240px; margin: 0 auto; padding: 56px 40px 72px; }
   a { color: inherit; }
 
@@ -23,7 +38,11 @@
            padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
   h1 { font: italic 400 clamp(40px, 6vw, 72px)/1 var(--serif); letter-spacing: -0.01em; }
   .meta { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); text-align: right; }
-  .lede { max-width: 560px; margin: 28px 0 48px; color: #3b3a37; font-size: 17px; }
+  .theme { all: unset; cursor: pointer; display: inline-block; margin-top: 10px; font-size: 12px; letter-spacing: .14em;
+           text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+  .theme:hover { border-color: var(--ink); }
+  .theme:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+  .lede { max-width: 560px; margin: 28px 0 48px; color: var(--lede); font-size: 17px; }
 
   .section { display: flex; justify-content: space-between; align-items: baseline; font: 500 12px/1 var(--sans);
              letter-spacing: .14em; text-transform: uppercase; padding-bottom: 14px; margin-bottom: 28px; border-bottom: 1px solid var(--rule); }
@@ -31,7 +50,7 @@
   .section.films { margin-top: 96px; }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 40px; }
   .study { cursor: pointer; }
-  .frame { position: relative; aspect-ratio: 16 / 9; background: #e6e3dd; overflow: hidden; }
+  .frame { position: relative; aspect-ratio: 16 / 9; background: var(--frame); overflow: hidden; }
   .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .frame video { opacity: 0; transition: opacity .25s ease; }
   .study.playing .frame video { opacity: 1; }
@@ -44,15 +63,17 @@
   .no { font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums; }
   .title { font: italic 400 26px/1.15 var(--serif); }
   .swatches { display: flex; gap: 5px; }
-  .swatches i { width: 10px; height: 10px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
-  .what { grid-column: 2 / 4; color: #55534f; margin-top: 4px; max-width: 48ch; }
+  .swatches i { width: 10px; height: 10px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px var(--ring); }
+  .what { grid-column: 2 / 4; color: var(--text2); margin-top: 4px; max-width: 48ch; }
 
   footer { margin-top: 88px; padding-top: 20px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between;
            font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
 
-  dialog { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1600px); width: 100%; }
-  dialog::backdrop { background: rgba(14, 14, 14, .94); }
-  dialog video { width: 100%; display: block; background: #000; }
+  dialog { border: 0; padding: 0; margin: auto; background: transparent; overflow: visible;
+           width: min(92vw, 1600px, calc((100vh - 140px) * 16 / 9)); max-width: none; max-height: none; }
+  dialog::backdrop { background: var(--backdrop); }
+  dialog video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; }
+  dialog video:focus, dialog:focus { outline: none; }
   .bar { display: flex; justify-content: space-between; color: #cfccc6; font-size: 12px; letter-spacing: .12em;
          text-transform: uppercase; padding: 14px 2px 0; }
   .bar button { all: unset; cursor: pointer; }
@@ -61,6 +82,7 @@
   @media (max-width: 760px) {
     body { padding: 32px 20px 48px; }
     header { grid-template-columns: 1fr; } .meta { text-align: left; }
+    dialog { width: 94vw; }
     .grid { grid-template-columns: 1fr; gap: 44px; }
   }
 </style>
@@ -68,7 +90,7 @@
 <body>
 <header>
   <h1>graphicVideos</h1>
-  <p class="meta">Studies &amp; films<br>July 2026</p>
+  <div class="meta">Studies &amp; films<br>July 2026<br><button type="button" class="theme" id="theme" aria-label="Switch colour theme">Dark</button></div>
 </header>
 
 <p class="lede">Four ten-second studies, one technique each, and two longer films. Every frame and every sound is built in code: no stock footage, no stock audio, no editing timeline.</p>
@@ -154,6 +176,17 @@
     card.addEventListener('click', open);
     card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
+
+  const root = document.documentElement, tbtn = document.getElementById('theme');
+  const sysDark = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches;
+  const label = () => { tbtn.textContent = isDark() ? 'Light' : 'Dark'; };
+  tbtn.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  sysDark.addEventListener('change', label); label();
 
   const shut = () => viewer.close();
   document.getElementById('close').addEventListener('click', shut);
