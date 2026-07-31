@@ -1,5 +1,7 @@
 # graphicVideos — July 2026
 
+**Watch them here → https://agayushh.github.io/graphicVideos/**
+
 Four 10-second motion studies, each one exploring a single graphic-design technique.
 Every frame and every sound is built in code: no stock footage, no stock audio, no editing timeline.
 
@@ -47,4 +49,6 @@ studies/
   tessera.py   kinetic.py   collage.py   optics.py
 videos/
   01_tessera.mp4   02_kinetic.mp4   03_cut_and_paste.mp4   04_optics.mp4
+index.html     the showcase page (GitHub Pages, served from main)
+assets/posters/  still frames used as video posters
 ```
