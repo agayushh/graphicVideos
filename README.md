@@ -1,8 +1,8 @@
-# graphicVideos — July 2026
+# graphicVideos — July & August 2026
 
 **Watch them here → https://agayushh.github.io/graphicVideos/**
 
-Four 10-second motion studies, each one exploring a single graphic-design technique, two longer films, and ten short motion clips.
+Four 10-second motion studies, each one exploring a single graphic-design technique, two longer films, ten short motion clips, and five experiments.
 Every frame and every sound is built in code: no stock footage, no stock audio, no editing timeline.
 
 | # | Study | Technique | Palette |
@@ -29,6 +29,16 @@ Every frame and every sound is built in code: no stock footage, no stock audio, 
 | 14 | [**Chalk Talk**](videos/14_chalk_talk.mp4) | Hand-drawn | Chalk lettering written stroke by stroke, with falling dust, an arrow and a circled word. |
 | 15 | [**Charge Up**](videos/15_charge_up.mp4) | Ad reveals | A liquid battery fills with rising bubbles, flashes at 100% and hands off to the product. |
 | 16 | [**Ember Invite**](videos/16_ember_invite.mp4) | Paper reveals | A paper note burns away, edge glowing, to reveal a gold-foil save-the-date. |
+
+### Experiments
+
+| # | Experiment | Technique | What happens |
+|---|------------|-----------|--------------|
+| 17 | [**Melt**](videos/17_melt.mp4) | Liquid type | Drops merge into a word, it drips, ripples sideways into the next one and finally sets. Lit like real liquid. |
+| 18 | [**Time Slice**](videos/18_time_slice.mp4) | Slit-scan | Every strip of the frame shows a different moment, so the spinning word smears and twists through time. |
+| 19 | [**Fold**](videos/19_fold.mp4) | Paper engineering | A folded note opens into a Swiss poster, then collapses into an accordion, every face shaded as it turns. |
+| 20 | [**Signal**](videos/20_signal.mp4) | Glitch art | Pixel sorting, block shifts, RGB split and VHS tracking tear the word apart, until the signal comes back clean. |
+| 21 | [**Ink**](videos/21_ink.mp4) | Fluid simulation | Drops bloom in water, curl into marbled tendrils, then the ink gathers into a single word. |
 
 All four studies are 1920×1080. Tessera, Kinetic and Optics run at 60 fps; Cut & Paste runs at 24 fps, animated on twelves.
 
@@ -91,6 +101,7 @@ clips/
   kit.py       shared helpers for the clips (phones, shapes, noise, textures)
   dial_picker.py  phone_trio.py  sticker_bomb.py  incoming_call.py  spring_wordmark.py
   split_flap.py  film_gate.py  chalk_talk.py  charge_up.py  ember_invite.py
+  melt.py  time_slice.py  fold.py  glitch_signal.py  ink.py     the experiments
 films/
   reel.py  audio.py          the showreel and its soundtrack
   arcline.py  arcline_audio.py  the Arcline launch film and its soundtrack
@@ -98,6 +109,7 @@ videos/
   01_tessera.mp4   02_kinetic.mp4   03_cut_and_paste.mp4   04_optics.mp4
   05_arcline.mp4   06_showreel.mp4
   07_dial_picker.mp4 … 16_ember_invite.mp4
+  17_melt.mp4 … 21_ink.mp4
 index.html     the showcase page (GitHub Pages, served from main)
 assets/posters/  still frames used as video posters
 ```
