@@ -75,3 +75,20 @@ def surface_from_rgba(rgb_bgr, alpha):
 def bezier(p0, p1, p2, p3, n=40):
     return [tuple((1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * cc + u ** 3 * d
                   for a, b, cc, d in zip(p0, p1, p2, p3)) for u in np.linspace(0, 1, n)]
+
+def overlay(img, surf):
+    """composite a cairo surface (premultiplied, drawn over transparency) onto a float BGR image"""
+    surf.flush(); a = np.ndarray((H, W, 4), np.uint8, surf.get_data()).astype(np.float32)
+    return img * (1 - a[:, :, 3:4] / 255) + a[:, :, :3]
+
+def bloom(img, threshold=170, amount=1.0, radii=(5, 18)):
+    """soft glow from the bright parts of a float BGR image"""
+    from scipy.ndimage import gaussian_filter
+    hi = np.clip(img - threshold, 0, None)
+    small = hi.reshape(H // 4, 4, W // 4, 4, 3).mean((1, 3))
+    g = sum(gaussian_filter(small, (r, r, 0)) for r in radii)
+    return img + np.repeat(np.repeat(g, 4, 0), 4, 1) * amount
+
+def endcard_line(c, s, y, size, col, t, t0, face="URW Gothic", bold=True, italic=False, track=0, align="center", x=None):
+    reveal(c, s, W / 2 if x is None else x, y, size, t, t0, col, face=face, bold=bold, italic=italic,
+           stagger=0.02, dur=0.55, align=align, track=track)
