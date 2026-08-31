@@ -2,7 +2,7 @@
 
 **Watch them here → https://agayushh.github.io/graphicVideos/**
 
-Four 10-second motion studies, each one exploring a single graphic-design technique, two longer films, ten short motion clips, and five experiments.
+Four 10-second motion studies, each one exploring a single graphic-design technique, two longer films, ten short motion clips, five experiments, and six spots.
 Every frame and every sound is built in code: no stock footage, no stock audio, no editing timeline.
 
 | # | Study | Technique | Palette |
@@ -40,6 +40,19 @@ Every frame and every sound is built in code: no stock footage, no stock audio, 
 | 20 | [**Signal**](videos/20_signal.mp4) | Glitch art | Pixel sorting, block shifts, RGB split and VHS tracking tear the word apart, until the signal comes back clean. |
 | 21 | [**Ink**](videos/21_ink.mp4) | Fluid simulation | Drops bloom in water, curl into marbled tendrils, then the ink gathers into a single word. |
 
+### Spots
+
+Six 16–18 second spots for fictional brands, each built around one technique.
+
+| # | Spot | Technique | What happens |
+|---|------|-----------|--------------|
+| 22 | [**Lumen**](videos/22_lumen.mp4) | Particles · smart lamp | Dust gathers into a lamp, which lives through dawn, noon and night with its colour temperature, then scatters into its own name. |
+| 23 | [**Meridian**](videos/23_meridian.mp4) | Mechanical · watch | Macro of a ticking movement, then a pull back through the open-heart dial to the whole watch. Every gear turns on the beat. |
+| 24 | [**Wayfare**](videos/24_wayfare.mp4) | Paper-cut parallax · travel | A pop-up world in paper layers: mountains, islands and a city at night, then a boarding pass flips to anywhere. |
+| 25 | [**Crumb**](videos/25_crumb.mp4) | Sticker style · food delivery | A burger stacks itself with squash and stretch, rides a scooter across a map, then the menu and an order button. |
+| 26 | [**Atlas**](videos/26_atlas.mp4) | Dot globe · data platform | A dot-matrix globe with live routes peels open into a flat map, then the same dots stack into a bar chart and the logo. |
+| 27 | [**Northbound**](videos/27_northbound.mp4) | 3D type · studio reel | Type in true perspective: a tunnel of words, rotating type cylinders, a Swiss index, then the wordmark. |
+
 All four studies are 1920×1080. Tessera, Kinetic and Optics run at 60 fps; Cut & Paste runs at 24 fps, animated on twelves.
 
 ## Notes on each study
@@ -74,6 +87,18 @@ python3 split_flap.py                    # writes videos/12_split_flap.mp4
 python3 ember_invite.py --stills 3,5,7   # preview frames
 ```
 
+## The spots
+
+`spots/` holds one script per spot, on the same pipeline as the clips:
+
+```bash
+cd spots
+python3 meridian.py                     # writes videos/23_meridian.mp4
+python3 atlas.py --stills 3,8.2,13.6    # preview frames
+```
+
+The land shapes in Atlas come from Natural Earth's 110m land layer (public domain), rasterised to `spots/land_mask.png`.
+
 ## Render it yourself
 
 Requirements: Python 3.10+, `ffmpeg`, and the fonts URW Gothic, URW Bookman, C059, Nimbus Sans / Nimbus Sans Narrow and Courier 10 Pitch (these ship with most Linux distributions through the `fonts-urw-base35` package).
@@ -102,6 +127,9 @@ clips/
   dial_picker.py  phone_trio.py  sticker_bomb.py  incoming_call.py  spring_wordmark.py
   split_flap.py  film_gate.py  chalk_talk.py  charge_up.py  ember_invite.py
   melt.py  time_slice.py  fold.py  glitch_signal.py  ink.py     the experiments
+spots/
+  lumen.py  meridian.py  wayfare.py  crumb.py  atlas.py  northbound.py
+  land_mask.png  world land mask used by Atlas
 films/
   reel.py  audio.py          the showreel and its soundtrack
   arcline.py  arcline_audio.py  the Arcline launch film and its soundtrack
@@ -110,6 +138,7 @@ videos/
   05_arcline.mp4   06_showreel.mp4
   07_dial_picker.mp4 … 16_ember_invite.mp4
   17_melt.mp4 … 21_ink.mp4
+  22_lumen.mp4 … 27_northbound.mp4
 index.html     the showcase page (GitHub Pages, served from main)
 assets/posters/  still frames used as video posters
 ```
