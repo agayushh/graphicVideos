@@ -139,6 +139,8 @@ videos/
   07_dial_picker.mp4 … 16_ember_invite.mp4
   17_melt.mp4 … 21_ink.mp4
   22_lumen.mp4 … 27_northbound.mp4
-index.html     the showcase page (GitHub Pages, served from main)
-assets/posters/  still frames used as video posters
+index.html     the portfolio site (GitHub Pages, served from main)
+assets/posters/   still frames used as video posters
+assets/previews/  640×360 muted loops for hover previews, 720p for the selected spots
+assets/reel.mp4   22 s beat-cut montage that plays behind the hero
 ```

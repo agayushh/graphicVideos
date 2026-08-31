@@ -3,360 +3,633 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>graphicVideos — motion studies, films, clips, experiments and spots, 2026</title>
-<meta name="description" content="Four motion studies, two short films and ten motion clips. Every frame and sound built in code.">
-<meta property="og:title" content="graphicVideos — four motion studies">
-<meta property="og:description" content="Mosaic, kinetic type, collage and op-art. July 2026.">
-<meta property="og:image" content="assets/posters/01_tessera.jpg">
-<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<title>graphicVideos — motion design, built frame by frame</title>
+<meta name="description" content="27 motion pieces: spots, films, clips, studies and experiments. Every frame and every sound built in code.">
+<meta property="og:title" content="graphicVideos — motion design, built frame by frame">
+<meta property="og:description" content="Spots, films, clips, studies and experiments. 1080p60, no stock footage, no stock audio.">
+<meta property="og:image" content="assets/posters/23_meridian.jpg">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="video" href="assets/reel.mp4" type="video/mp4">
 <style>
   :root {
-    color-scheme: light;
-    --paper: #f4f2ee; --ink: #141414; --mute: #8a8780; --rule: #dedad3;
-    --lede: #3b3a37; --text2: #55534f; --frame: #e6e3dd; --ring: rgba(0,0,0,.08); --backdrop: rgba(14,14,14,.94);
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --sans: ui-sans-serif, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  }
-  :root[data-theme="dark"] {
+    --bg: #0b0b0c; --bg2: #121214; --line: #232326; --line2: #34343a;
+    --ink: #f2f0ea; --mute: #8b8a86; --dim: #5d5c59;
+    --hot: #ff4a1c; --lime: #d4ff3a;
+    --sans: "Inter Tight", ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --pad: clamp(20px, 4vw, 56px);
+    --ease: cubic-bezier(.2,.8,.2,1);
     color-scheme: dark;
-    --paper: #121211; --ink: #ecebe7; --mute: #8d8a84; --rule: #2b2a28;
-    --lede: #bdbab4; --text2: #a3a09a; --frame: #1d1c1b; --ring: rgba(255,255,255,.14); --backdrop: rgba(6,6,6,.96);
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --paper: #121211; --ink: #ecebe7; --mute: #8d8a84; --rule: #2b2a28;
-      --lede: #bdbab4; --text2: #a3a09a; --frame: #1d1c1b; --ring: rgba(255,255,255,.14); --backdrop: rgba(6,6,6,.96);
-    }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color: var(--ink); scroll-behavior: smooth; }
+  body { font: 15px/1.55 var(--sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img, video { display: block; }
+  ::selection { background: var(--hot); color: #000; }
+  .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+
+  /* film grain */
+  .grain { position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain .9s steps(6) infinite; }
+  @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-4%,3%)} 40%{transform:translate(3%,-5%)} 60%{transform:translate(-6%,-2%)} 80%{transform:translate(5%,4%)} 100%{transform:translate(0,0)} }
+
+  /* nav */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between;
+        padding: 18px var(--pad); mix-blend-mode: difference; color: #fff; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; font-size: 16px; }
+  .logo b { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid currentColor; position: relative; }
+  .logo b::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: currentColor; }
+  .links { display: flex; gap: 28px; }
+  .links a { position: relative; }
+  .links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+  .links a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .clock { min-width: 120px; text-align: right; }
+
+  /* hero */
+  .hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: #000; }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; transform: scale(1.04); }
+  .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 80% at 50% 35%, transparent 35%, rgba(0,0,0,.6)), linear-gradient(100deg, rgba(0,0,0,.55), transparent 60%), linear-gradient(transparent 40%, rgba(11,11,12,.9) 90%, var(--bg)); }
+  .vf { position: absolute; inset: 78px var(--pad) 32px; z-index: 2; pointer-events: none; }
+  .vf i { position: absolute; width: 26px; height: 26px; border: solid rgba(255,255,255,.6); border-width: 0; }
+  .vf i:nth-child(1) { left: 0; top: 0; border-left-width: 1px; border-top-width: 1px; }
+  .vf i:nth-child(2) { right: 0; top: 0; border-right-width: 1px; border-top-width: 1px; }
+  .vf i:nth-child(3) { left: 0; bottom: 0; border-left-width: 1px; border-bottom-width: 1px; }
+  .vf i:nth-child(4) { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
+  .vf .cross { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; transform: translate(-50%,-50%); opacity: .45; }
+  .vf .cross::before, .vf .cross::after { content: ""; position: absolute; background: #fff; }
+  .vf .cross::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+  .vf .cross::after { top: 50%; left: 0; right: 0; height: 1px; }
+  .hud { position: absolute; z-index: 3; display: flex; gap: 18px; align-items: center; color: rgba(255,255,255,.82); }
+  .hud.tl { top: 96px; left: calc(var(--pad) + 22px); }
+  .hud.tr { top: 96px; right: calc(var(--pad) + 22px); }
+  .rec { display: inline-flex; align-items: center; gap: 8px; }
+  .rec::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hot); animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-copy { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: clamp(56px, 9vh, 110px);
+               display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
+  h1 { font-weight: 800; font-size: clamp(54px, 9.6vw, 176px); line-height: .9; letter-spacing: -.055em; }
+  h1 .serif { font-size: 1.04em; letter-spacing: -.03em; color: var(--hot); padding-right: .04em; }
+  h1 .ln { display: block; overflow: hidden; padding: .02em 0 .08em; margin-bottom: -.1em; }
+  h1 .ln > span { display: block; transform: translateY(110%); animation: rise 1.1s var(--ease) forwards; }
+  h1 .ln:nth-child(2) > span { animation-delay: .1s; }
+  h1 .ln:nth-child(3) > span { animation-delay: .2s; }
+  @keyframes rise { to { transform: none; } }
+  .hero-side { max-width: 300px; display: grid; gap: 22px; padding-bottom: 12px; opacity: 0; animation: fade 1s .6s forwards; }
+  @keyframes fade { to { opacity: 1; } }
+  .hero-side p { color: #cfcdc7; font-size: 15px; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; border-radius: 99px; font-weight: 500; font-size: 14px;
+         border: 1px solid rgba(255,255,255,.28); transition: background .3s, color .3s, border-color .3s; }
+  .btn:hover { background: #fff; color: #000; border-color: #fff; }
+  .btn.solid { background: var(--hot); border-color: var(--hot); color: #000; }
+  .btn.solid:hover { background: #fff; border-color: #fff; }
+  .btn .tri { width: 0; height: 0; border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+  .scrub { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 22px; height: 1px; background: rgba(255,255,255,.18); }
+  .scrub i { position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--hot); }
+
+  /* marquee */
+  .marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 22px 0; white-space: nowrap; user-select: none; }
+  .track { display: inline-flex; gap: 48px; animation: slide 60s linear infinite; padding-left: 48px; }
+  .track span { font-size: clamp(36px, 5vw, 72px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .track span.o { color: transparent; -webkit-text-stroke: 1px #5a5a60; }
+  .track span.serif { font-weight: 400; color: var(--hot); }
+  .track em { align-self: center; width: 14px; height: 14px; border-radius: 50%; background: var(--line2); font-style: normal; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* sections */
+  section { padding: clamp(80px, 12vw, 160px) var(--pad) 0; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center; color: var(--mute); padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 48px; }
+  .eyebrow b { color: var(--ink); font-weight: 500; }
+  h2 { font-size: clamp(40px, 6.4vw, 104px); line-height: .92; letter-spacing: -.045em; font-weight: 800; max-width: 14ch; }
+  h2 .serif { color: var(--hot); }
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* intro + stats */
+  .intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: end; }
+  .intro p { color: #bdbbb5; font-size: 19px; line-height: 1.5; max-width: 46ch; }
+  .intro p + p { margin-top: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 80px; border-top: 1px solid var(--line); }
+  .stat { padding: 28px 24px 0 0; border-right: 1px solid var(--line); }
+  .stat + .stat { padding-left: 24px; }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-size: clamp(40px, 5vw, 76px); font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--mute); }
+
+  /* featured */
+  .feature { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 4vw, 64px); align-items: center; padding: 56px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .feature:nth-of-type(even) { grid-template-columns: 5fr 7fr; }
+  .feature:nth-of-type(even) .fmedia { order: 2; }
+  .fmedia { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--bg2); border-radius: 4px; }
+  .fmedia img, .fmedia video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+  .feature:hover .fmedia video, .feature:hover .fmedia img { transform: scale(1.035); }
+  .fmedia .tc { position: absolute; left: 14px; top: 12px; color: #fff; mix-blend-mode: difference; z-index: 2; }
+  .fbody .num { color: var(--hot); }
+  .fbody h3 { font-size: clamp(44px, 6vw, 96px); letter-spacing: -.05em; line-height: .9; font-weight: 800; margin: 14px 0 18px; }
+  .fbody h3 .serif { font-weight: 400; }
+  .fbody p { color: #bdbbb5; max-width: 42ch; font-size: 16px; }
+  .credits { display: grid; grid-template-columns: auto 1fr; gap: 8px 22px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .credits dt { color: var(--dim); }
+  .credits dd { color: #d8d6d0; }
+  .pal { display: flex; gap: 0; margin-top: 22px; height: 10px; width: 140px; border-radius: 2px; overflow: hidden; }
+  .pal i { flex: 1; }
+
+  /* archive */
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { height: 36px; padding: 0 16px; border: 1px solid var(--line2); border-radius: 99px; color: var(--mute); transition: all .25s; display: inline-flex; align-items: center; gap: 8px; }
+  .chip sup { font-size: 10px; color: var(--dim); }
+  .chip:hover { color: var(--ink); border-color: var(--mute); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #000; border-color: var(--ink); }
+  .chip[aria-pressed="true"] sup { color: #555; }
+  .views { display: flex; border: 1px solid var(--line2); border-radius: 99px; padding: 3px; }
+  .views button { height: 30px; padding: 0 14px; border-radius: 99px; color: var(--mute); }
+  .views button[aria-pressed="true"] { background: var(--line); color: var(--ink); }
+
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 44px 22px; grid-auto-flow: dense; }
+  .card { grid-column: span 2; cursor: pointer; outline: none; }
+  .card.wide { grid-column: span 3; }
+  .card.hide { display: none; }
+  .thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--bg2); border-radius: 3px; }
+  .thumb img, .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease), opacity .3s; }
+  .thumb video { opacity: 0; }
+  .card.playing .thumb video { opacity: 1; }
+  .card:hover .thumb img, .card:hover .thumb video { transform: scale(1.04); }
+  .card:focus-visible .thumb { outline: 2px solid var(--hot); outline-offset: 4px; }
+  .badge { position: absolute; z-index: 2; top: 10px; padding: 4px 7px; border-radius: 3px; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); color: #eee; }
+  .badge.l { left: 10px; } .badge.r { right: 10px; }
+  .prog { position: absolute; z-index: 2; left: 0; bottom: 0; height: 2px; width: 0; background: var(--hot); }
+  .meta { display: grid; grid-template-columns: 34px 1fr auto; gap: 2px 10px; padding-top: 14px; align-items: baseline; }
+  .meta .n { color: var(--dim); }
+  .meta h4 { font-size: 21px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; }
+  .card.wide .meta h4 { font-size: 26px; }
+  .meta .sw { display: flex; gap: 4px; }
+  .meta .sw i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  .meta .t { grid-column: 2 / 4; color: var(--mute); }
+  .meta p { grid-column: 2 / 4; color: #a6a49f; font-size: 14px; margin-top: 4px; max-width: 52ch; }
+
+  /* list view */
+  .list { display: none; border-top: 1px solid var(--line); }
+  .archive.as-list .grid { display: none; }
+  .archive.as-list .list { display: block; }
+  .row { display: grid; grid-template-columns: 60px 1.4fr 1fr 1fr 80px; align-items: center; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line);
+         cursor: pointer; transition: padding .4s var(--ease), color .3s; color: #d6d4ce; }
+  .row.hide { display: none; }
+  .row .n { color: var(--dim); }
+  .row .ti { font-size: clamp(22px, 2.6vw, 38px); font-weight: 600; letter-spacing: -.035em; color: var(--ink); }
+  .row .d { text-align: right; color: var(--mute); }
+  .row:hover { padding-left: 18px; }
+  .row:hover .ti { color: var(--hot); }
+  .float { position: fixed; z-index: 60; width: 340px; aspect-ratio: 16/9; pointer-events: none; overflow: hidden; border-radius: 4px;
+           opacity: 0; transform: translate(-50%, -50%) scale(.85); transition: opacity .25s, transform .35s var(--ease); left: 0; top: 0; }
+  .float.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .float video { width: 100%; height: 100%; object-fit: cover; }
+
+  /* process */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); margin-top: 64px; }
+  .step { padding: 28px 28px 36px 0; border-right: 1px solid var(--line); counter-increment: s; }
+  .step + .step { padding-left: 28px; }
+  .step:last-child { border-right: 0; }
+  .step .k { color: var(--hot); }
+  .step h5 { font-size: 26px; font-weight: 600; letter-spacing: -.03em; margin: 40px 0 10px; }
+  .step p { color: #a6a49f; font-size: 14px; max-width: 34ch; }
+  .export { margin-top: 64px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; }
+  .panel { background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .panel header { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--mute); }
+  .panel header i { width: 10px; height: 10px; border-radius: 50%; background: var(--line2); }
+  .panel header span { margin-left: 8px; }
+  .panel dl { display: grid; grid-template-columns: 150px 1fr; font-family: var(--mono); font-size: 12.5px; }
+  .panel dt, .panel dd { padding: 11px 16px; border-bottom: 1px solid var(--line); }
+  .panel dt { color: var(--dim); }
+  .panel dd { color: #e4e2dc; }
+  .panel dd b { color: var(--lime); font-weight: 400; }
+  .panel .render { padding: 14px 16px; display: grid; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--mute); }
+  .panel .meter { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .panel .meter i { display: block; height: 100%; width: 0; background: var(--lime); }
+  .caps { display: flex; flex-wrap: wrap; gap: 10px; }
+  .caps span { border: 1px solid var(--line2); border-radius: 99px; padding: 9px 16px; color: #d0cec8; font-size: 14px; transition: all .25s; }
+  .caps span:hover { background: var(--hot); color: #000; border-color: var(--hot); }
+  .export h3 { font-size: 30px; letter-spacing: -.03em; font-weight: 600; margin-bottom: 18px; line-height: 1.1; }
+  .export p { color: #a6a49f; margin-bottom: 26px; max-width: 46ch; }
+
+  /* contact */
+  .contact { padding-bottom: 0; }
+  .big { font-size: clamp(60px, 14vw, 260px); line-height: .82; letter-spacing: -.065em; font-weight: 800; }
+  .big .serif { color: var(--hot); font-weight: 400; letter-spacing: -.04em; }
+  .big a { display: inline-flex; align-items: center; gap: .15em; transition: color .3s; }
+  .big a:hover { color: var(--hot); }
+  .big .arr { display: inline-block; font-size: .5em; transition: transform .5s var(--ease); }
+  .big a:hover .arr { transform: translate(.12em, -.12em) rotate(-45deg); }
+  footer { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 56px var(--pad) 32px; margin-top: 100px; border-top: 1px solid var(--line); color: var(--dim); }
+
+  /* cursor */
+  .cursor { position: fixed; z-index: 95; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; background: #fff; pointer-events: none;
+            mix-blend-mode: difference; transform: translate(-50%, -50%); transition: width .35s var(--ease), height .35s var(--ease), background .3s;
+            display: grid; place-items: center; }
+  .cursor span { font: 600 11px/1 var(--mono); letter-spacing: .1em; color: #000; opacity: 0; transition: opacity .2s; }
+  .cursor.big { width: 84px; height: 84px; mix-blend-mode: normal; background: var(--hot); }
+  .cursor.big span { opacity: 1; }
+  @media (hover: none) { .cursor { display: none; } }
+  @media (hover: hover) { .card, .feature, .row, .hero { cursor: none; } }
+
+  /* player */
+  dialog { border: 0; padding: 0; margin: auto; background: transparent; color: var(--ink); max-width: none; max-height: none;
+           width: min(94vw, 1600px, calc((100vh - 170px) * 16 / 9)); overflow: visible; }
+  dialog::backdrop { background: rgba(5,5,6,.96); backdrop-filter: blur(8px); }
+  dialog[open] { animation: pop .5s var(--ease); }
+  @keyframes pop { from { opacity: 0; transform: scale(.96); } }
+  dialog video { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 4px; outline: none; }
+  .ptop, .pbot { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--mute); }
+  .ptop { padding-bottom: 14px; }
+  .pbot { padding-top: 16px; align-items: flex-start; }
+  .pbot h6 { font-size: 30px; font-weight: 600; letter-spacing: -.03em; color: var(--ink); line-height: 1.1; }
+  .pbot p { color: #a6a49f; max-width: 60ch; margin-top: 6px; font-size: 14px; }
+  .pnav { display: flex; gap: 8px; flex-shrink: 0; }
+  .pnav button { height: 40px; min-width: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line2); color: var(--ink); transition: all .2s; }
+  .pnav button:hover { background: var(--ink); color: #000; }
+  :focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
+
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .card, .card.wide { grid-column: span 1; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .step:nth-child(2) { border-right: 0; }
+    .step:nth-child(3) { padding-left: 0; }
+    .row { grid-template-columns: 50px 1.5fr 1fr 70px; }
+    .row .c { display: none; }
   }
-  * { box-sizing: border-box; margin: 0; }
-  html { background: var(--paper); color: var(--ink); transition: background-color .25s, color .25s; }
-  body { font: 15px/1.55 var(--sans); max-width: 1240px; margin: 0 auto; padding: 56px 40px 72px; }
-  a { color: inherit; }
-
-  header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px;
-           padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
-  h1 { font: italic 400 clamp(40px, 6vw, 72px)/1 var(--serif); letter-spacing: -0.01em; }
-  .meta { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); text-align: right; }
-  .theme { all: unset; cursor: pointer; display: inline-block; margin-top: 10px; font-size: 12px; letter-spacing: .14em;
-           text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
-  .theme:hover { border-color: var(--ink); }
-  .theme:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
-  .lede { max-width: 560px; margin: 28px 0 48px; color: var(--lede); font-size: 17px; }
-
-  .section { display: flex; justify-content: space-between; align-items: baseline; font: 500 12px/1 var(--sans);
-             letter-spacing: .14em; text-transform: uppercase; padding-bottom: 14px; margin-bottom: 28px; border-bottom: 1px solid var(--rule); }
-  .section span { color: var(--mute); font-weight: 400; }
-  .section.films { margin-top: 96px; }
-  .grid.three { grid-template-columns: repeat(3, 1fr); gap: 48px 28px; }
-  .grid.three .title { font-size: 22px; }
-  .grid.three .what { font-size: 14px; }
-  .grid.three .caption { grid-template-columns: 28px 1fr auto; }
-  .tag { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); margin-top: 2px; grid-column: 2 / 4; }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 40px; }
-  .study { cursor: pointer; }
-  .frame { position: relative; aspect-ratio: 16 / 9; background: var(--frame); overflow: hidden; }
-  .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .frame video { opacity: 0; transition: opacity .25s ease; }
-  .study.playing .frame video { opacity: 1; }
-  .play { position: absolute; left: 16px; bottom: 14px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-          color: #fff; mix-blend-mode: difference; opacity: 0; transition: opacity .2s; }
-  .study:hover .play, .study:focus-visible .play { opacity: 1; }
-  .study:focus-visible { outline: 1px solid var(--ink); outline-offset: 8px; }
-
-  .caption { display: grid; grid-template-columns: 34px 1fr auto; gap: 0 12px; padding-top: 16px; align-items: baseline; }
-  .no { font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums; }
-  .title { font: italic 400 26px/1.15 var(--serif); }
-  .swatches { display: flex; gap: 5px; }
-  .swatches i { width: 10px; height: 10px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px var(--ring); }
-  .what { grid-column: 2 / 4; color: var(--text2); margin-top: 4px; max-width: 48ch; }
-
-  footer { margin-top: 88px; padding-top: 20px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between;
-           font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
-
-  dialog { border: 0; padding: 0; margin: auto; background: transparent; overflow: visible;
-           width: min(92vw, 1600px, calc((100vh - 140px) * 16 / 9)); max-width: none; max-height: none; }
-  dialog::backdrop { background: var(--backdrop); }
-  dialog video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; }
-  dialog video:focus, dialog:focus { outline: none; }
-  .bar { display: flex; justify-content: space-between; color: #cfccc6; font-size: 12px; letter-spacing: .12em;
-         text-transform: uppercase; padding: 14px 2px 0; }
-  .bar button { all: unset; cursor: pointer; }
-  .bar button:focus-visible { outline: 1px solid #cfccc6; outline-offset: 4px; }
-
-  @media (max-width: 1100px) { .grid.three { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 760px) {
-    body { padding: 32px 20px 48px; }
-    header { grid-template-columns: 1fr; } .meta { text-align: left; }
-    dialog { width: 94vw; }
-    .grid, .grid.three { grid-template-columns: 1fr; gap: 44px; }
+  @media (max-width: 820px) {
+    .links { display: none; }
+    .hero-copy { grid-template-columns: 1fr; }
+    .hud.tr { display: none; }
+    .intro, .export { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(3) { padding-left: 0; }
+    .stat:nth-child(n+3) { margin-top: 28px; }
+    .feature, .feature:nth-of-type(even) { grid-template-columns: 1fr; }
+    .feature:nth-of-type(even) .fmedia { order: 0; }
+    .grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .step, .step + .step { border-right: 0; padding-left: 0; border-bottom: 1px solid var(--line); }
+    .row { grid-template-columns: 40px 1fr 60px; }
+    .row .k2 { display: none; }
+    .float { display: none; }
+    .panel dl { grid-template-columns: 120px 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    h1 .ln > span { transform: none; } .hero-side, .reveal { opacity: 1; transform: none; }
+    .grain { display: none; }
   }
 </style>
 </head>
 <body>
-<header>
-  <h1>graphicVideos</h1>
-  <div class="meta">Studies, films, clips,<br>experiments &amp; spots · 2026<br><button type="button" class="theme" id="theme" aria-label="Switch colour theme">Dark</button></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span>PLAY</span></div>
+
+<nav>
+  <a class="logo" href="#top"><b></b>graphicVideos</a>
+  <div class="links mono"><a href="#selected">Selected</a><a href="#work">Index</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+  <span class="clock mono" id="clock">IST 00:00:00</span>
+</nav>
+
+<header class="hero" id="top">
+  <video id="reel" src="assets/reel.mp4" poster="assets/reel.jpg" muted loop playsinline autoplay></video>
+  <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="cross"></span></div>
+  <div class="hud tl mono" aria-hidden="true"><span class="rec">Rec</span><span>Reel · 2026</span><span id="cutname">—</span></div>
+  <div class="hud tr mono" aria-hidden="true"><span>1920×1080</span><span>60 fps</span><span id="tc">TC 00:00:00:00</span></div>
+  <div class="hero-copy">
+    <h1><span class="ln"><span>Motion,</span></span><span class="ln"><span><span class="serif">built</span> frame</span></span><span class="ln"><span>by frame.</span></span></h1>
+    <div class="hero-side">
+      <p>Brand spots, launch films and motion systems. Every frame is drawn in code and every sound is synthesised, with no stock footage and no timeline.</p>
+      <div class="btns">
+        <button class="btn solid" type="button" data-open="06"><span class="tri"></span>Watch showreel</button>
+        <a class="btn" href="#work">All work ↓</a>
+      </div>
+    </div>
+  </div>
+  <div class="scrub" aria-hidden="true"><i id="scrub"></i></div>
 </header>
 
-<p class="lede">Four ten-second studies, two longer films, ten short clips, five experiments and six spots. Every frame and every sound is built in code: no stock footage, no stock audio, no editing timeline.</p>
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 
-<h2 class="section">Studies <span>01–04 · 10 s each</span></h2>
+<section id="about">
+  <div class="eyebrow mono"><span><b>00</b> — Studio</span><span>Spec work · 2026</span></div>
+  <div class="intro">
+    <h2 class="reveal">Design that <span class="serif">moves</span> people.</h2>
+    <div class="reveal">
+      <p>graphicVideos is a motion practice for brands that need to be seen. Kinetic type, product films, data stories and logo systems, all designed to the frame and timed to the beat.</p>
+      <p>Each piece below is a self-initiated brief for a fictional brand, with its own palette, sound and edit, rendered at full HD and sixty frames a second.</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b data-count="27">0</b><span class="mono">Pieces</span></div>
+    <div class="stat"><b data-count="22620">0</b><span class="mono">Frames rendered</span></div>
+    <div class="stat"><b data-count="377">0</b><span class="mono">Seconds of motion</span></div>
+    <div class="stat"><b data-count="0">0</b><span class="mono">Stock assets</span></div>
+  </div>
+</section>
 
-<main class="grid">
-  <article class="study" tabindex="0" data-src="videos/01_tessera.mp4" data-title="Tessera">
-    <div class="frame"><img src="assets/posters/01_tessera.jpg" alt="Mosaic tiles forming a landscape with a sun" loading="lazy"><video muted loop playsinline preload="none" src="videos/01_tessera.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">01</span><span class="title">Tessera</span>
-      <span class="swatches"><i style="background:#cc5438"></i><i style="background:#1f4f59"></i><i style="background:#e3a438"></i></span>
-      <p class="what">Mosaic. Tiles laid by hand, a flip wave, subdivision into finer tesserae, then carried off by the wind.</p></div>
-  </article>
+<section id="selected">
+  <div class="eyebrow mono"><span><b>01</b> — Selected spots</span><span>Click to play with sound</span></div>
+  <div id="features"></div>
+</section>
 
-  <article class="study" tabindex="0" data-src="videos/02_kinetic.mp4" data-title="Kinetic">
-    <div class="frame"><img src="assets/posters/02_kinetic.jpg" alt="The word STRETCH stretched across the frame" loading="lazy"><video muted loop playsinline preload="none" src="videos/02_kinetic.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">02</span><span class="title">Kinetic</span>
-      <span class="swatches"><i style="background:#f2f0eb"></i><i style="background:#121212"></i><i style="background:#e8331c"></i></span>
-      <p class="what">Kinetic type. Stretch, squash, spin, repeat, stop: every word does what it says.</p></div>
-  </article>
+<section id="work" class="archive">
+  <div class="eyebrow mono"><span><b>02</b> — Index</span><span id="countlabel">27 pieces</span></div>
+  <div class="bar">
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+    <div class="views mono" role="group" aria-label="Layout"><button type="button" aria-pressed="true" data-view="grid">Grid</button><button type="button" aria-pressed="false" data-view="list">List</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="list" id="list"></div>
+</section>
+<div class="float" id="float" aria-hidden="true"><video muted loop playsinline></video></div>
 
-  <article class="study" tabindex="0" data-src="videos/03_cut_and_paste.mp4" data-title="Cut &amp; Paste">
-    <div class="frame"><img src="assets/posters/03_cut_and_paste.jpg" alt="Paper collage with cut-out letters and rubber stamps" loading="lazy"><video muted loop playsinline preload="none" src="videos/03_cut_and_paste.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">03</span><span class="title">Cut &amp; Paste</span>
-      <span class="swatches"><i style="background:#ff54a3"></i><i style="background:#0d78bf"></i><i style="background:#ffdb1f"></i></span>
-      <p class="what">Collage. Stop-motion on twelves, torn paper, riso overprint, halftone and rubber stamps.</p></div>
-  </article>
+<section id="process">
+  <div class="eyebrow mono"><span><b>03</b> — Process</span><span>From brief to master</span></div>
+  <h2 class="reveal">No timeline. <span class="serif">Just</span> intent.</h2>
+  <div class="steps">
+    <div class="step reveal"><span class="k mono">01 / Brief</span><h5>Story & board</h5><p>A single idea per spot. Beats are mapped to seconds before anything is drawn, so the edit is locked first.</p></div>
+    <div class="step reveal"><span class="k mono">02 / Design</span><h5>Frames in code</h5><p>Vector scenes, particles, 3D projection and simulation, each written as a function of time, so every frame is exact.</p></div>
+    <div class="step reveal"><span class="k mono">03 / Sound</span><h5>Synthesised audio</h5><p>Ticks, whooshes, kicks and pads are generated alongside the picture, so every hit lands on its frame.</p></div>
+    <div class="step reveal"><span class="k mono">04 / Finish</span><h5>Grade & master</h5><p>Paper texture, grain, bloom and vignette in a float finishing pass, then an H.264 master ready for any platform.</p></div>
+  </div>
+  <div class="export">
+    <div class="panel reveal">
+      <header class="mono"><i></i><i></i><i></i><span>Export settings · master.mp4</span></header>
+      <dl>
+        <dt>Resolution</dt><dd>1920 × 1080</dd>
+        <dt>Frame rate</dt><dd>60 fps</dd>
+        <dt>Codec</dt><dd>H.264 High · L4.2 · CRF 18</dd>
+        <dt>Audio</dt><dd>AAC · 48 kHz · stereo</dd>
+        <dt>Colour</dt><dd>Rec.709 · yuv420p</dd>
+        <dt>Stock used</dt><dd><b>none</b></dd>
+      </dl>
+      <div class="render"><span id="rlabel">Rendering frame 0 / 1080</span><div class="meter"><i id="rmeter"></i></div></div>
+    </div>
+    <div class="reveal">
+      <h3>What I make</h3>
+      <p>Short-form motion for launches, socials, product pages and pitches: 6, 15 and 30 second cuts, loops and end cards.</p>
+      <div class="caps">
+        <span>Brand spots</span><span>Launch films</span><span>Kinetic typography</span><span>Logo animation</span><span>Product UI demos</span>
+        <span>Data visualisation</span><span>3D type</span><span>Particles</span><span>Paper-cut & collage</span><span>Fluid & liquid</span>
+        <span>Glitch & slit-scan</span><span>Sound design</span><span>End cards</span><span>Social cutdowns</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <article class="study" tabindex="0" data-src="videos/04_optics.mp4" data-title="Optics">
-    <div class="frame"><img src="assets/posters/04_optics.jpg" alt="Black and white spiral checkerboard" loading="lazy"><video muted loop playsinline preload="none" src="videos/04_optics.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">04</span><span class="title">Optics</span>
-      <span class="swatches"><i style="background:#101010"></i><i style="background:#f1efe8"></i></span>
-      <p class="what">Op-art. Warped stripes, moiré, a vortex, and a word that only exists while it moves.</p></div>
-  </article>
-</main>
+<section id="contact" class="contact">
+  <div class="eyebrow mono"><span><b>04</b> — Contact</span><span>Open for briefs</span></div>
+  <p class="big reveal">Let's make<br>it <span class="serif">move.</span></p>
+  <p class="big reveal" style="margin-top:.2em"><a href="https://github.com/agayushh" target="_blank" rel="noopener">GitHub<span class="arr">↗</span></a></p>
+</section>
 
-<h2 class="section films">Films <span>05–06 · 20 s and 32 s</span></h2>
-
-<main class="grid">
-  <article class="study" tabindex="0" data-src="videos/05_arcline.mp4" data-title="Arcline">
-    <div class="frame"><img src="assets/posters/05_arcline.jpg" alt="Dashboard panels on a violet gradient with a deploy confirmation" loading="lazy"><video muted loop playsinline preload="none" src="videos/05_arcline.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">05</span><span class="title">Arcline</span>
-      <span class="swatches"><i style="background:#6e56ff"></i><i style="background:#3de0ff"></i><i style="background:#d4ff3f"></i></span>
-      <p class="what">Launch film for a fictional data platform. Merging metaballs, a bento dashboard, a network globe, beat-cut type and a particle logo reveal.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/06_showreel.mp4" data-title="Showreel">
-    <div class="frame"><img src="assets/posters/06_showreel.jpg" alt="Outlined DESIGN lettering beside orbiting rings and a red disc" loading="lazy"><video muted loop playsinline preload="none" src="videos/06_showreel.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">06</span><span class="title">Showreel</span>
-      <span class="swatches"><i style="background:#ff4f1f"></i><i style="background:#0a0a0f"></i><i style="background:#f1ede4"></i></span>
-      <p class="what">A motion reel in seven chapters: kinetic type, geometry, a 3D point cloud, a data story and a beat-cut montage.</p></div>
-  </article>
-</main>
-
-<h2 class="section films">Clips <span>07–16 · 8–10 s each</span></h2>
-
-<main class="grid three">
-  <article class="study" tabindex="0" data-src="videos/07_dial_picker.mp4" data-title="Dial Picker">
-    <div class="frame"><img src="assets/posters/07_dial_picker.jpg" alt="Make it simpler, chosen on a spinning drum picker" loading="lazy"><video muted loop playsinline preload="none" src="videos/07_dial_picker.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">07</span><span class="title">Dial Picker</span>
-      <span class="swatches"><i style="background:#2f55ff"></i><i style="background:#151515"></i><i style="background:#ece8e1"></i></span><span class="tag">Lists &amp; pickers</span>
-      <p class="what">A drum picker spins with momentum and snaps to the right word. Every item ticks as it passes.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/08_phone_trio.mp4" data-title="Phone Trio">
-    <div class="frame"><img src="assets/posters/08_phone_trio.jpg" alt="Three phones showing a feed, an activity ring and a chat" loading="lazy"><video muted loop playsinline preload="none" src="videos/08_phone_trio.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">08</span><span class="title">Phone Trio</span>
-      <span class="swatches"><i style="background:#f2a541"></i><i style="background:#2e6b4f"></i><i style="background:#171614"></i></span><span class="tag">Multi-phone layouts</span>
-      <p class="what">Three phones fan in with live screens: a feed, an activity ring and a chat. Then the hero takes over.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/09_sticker_bomb.mp4" data-title="Sticker Bomb">
-    <div class="frame"><img src="assets/posters/09_sticker_bomb.jpg" alt="Colourful die-cut word stickers on a dark wall" loading="lazy"><video muted loop playsinline preload="none" src="videos/09_sticker_bomb.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">09</span><span class="title">Sticker Bomb</span>
-      <span class="swatches"><i style="background:#ff5a1f"></i><i style="background:#7cf2c1"></i><i style="background:#b9a8ff"></i></span><span class="tag">Kinetic type</span>
-      <p class="what">Die-cut stickers slapped down on the beat, then swept away for the last word.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/10_incoming_call.mp4" data-title="Incoming Call">
-    <div class="frame"><img src="assets/posters/10_incoming_call.jpg" alt="Phone call screen with a waveform and live transcript" loading="lazy"><video muted loop playsinline preload="none" src="videos/10_incoming_call.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">10</span><span class="title">Incoming Call</span>
-      <span class="swatches"><i style="background:#0e1630"></i><i style="background:#34c77b"></i><i style="background:#f0524d"></i></span><span class="tag">Screen demos</span>
-      <p class="what">A call screen rings, gets answered, and a live transcript writes itself.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/11_spring_wordmark.mp4" data-title="Spring Wordmark">
-    <div class="frame"><img src="assets/posters/11_spring_wordmark.jpg" alt="The kiln wordmark with a clay-coloured mark and a shop button" loading="lazy"><video muted loop playsinline preload="none" src="videos/11_spring_wordmark.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">11</span><span class="title">Spring Wordmark</span>
-      <span class="swatches"><i style="background:#c8553d"></i><i style="background:#1c1a17"></i><i style="background:#f1ece4"></i></span><span class="tag">Logo &amp; end cards</span>
-      <p class="what">Letters drop on springs, the dot bounces in and becomes the mark, and a CTA settles.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/12_split_flap.mp4" data-title="Split-Flap">
-    <div class="frame"><img src="assets/posters/12_split_flap.jpg" alt="Split-flap board reading GOING LIVE FRIDAY 8:00 PM" loading="lazy"><video muted loop playsinline preload="none" src="videos/12_split_flap.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">12</span><span class="title">Split-Flap</span>
-      <span class="swatches"><i style="background:#ff8a1f"></i><i style="background:#f3eedf"></i><i style="background:#1e1e1e"></i></span><span class="tag">Text reveals</span>
-      <p class="what">A departures board flips, character by character, into a launch teaser.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/13_film_gate.mp4" data-title="Film Gate">
-    <div class="frame"><img src="assets/posters/13_film_gate.jpg" alt="Sunset home-movie frame titled summer 98" loading="lazy"><video muted loop playsinline preload="none" src="videos/13_film_gate.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">13</span><span class="title">Film Gate</span>
-      <span class="swatches"><i style="background:#c2577a"></i><i style="background:#f39a54"></i><i style="background:#3b2b5a"></i></span><span class="tag">Overlays</span>
-      <p class="what">Super 8: a leader countdown, gate weave, dust, scratches, light leaks and a film burn.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/14_chalk_talk.mp4" data-title="Chalk Talk">
-    <div class="frame"><img src="assets/posters/14_chalk_talk.jpg" alt="Chalkboard reading big ideas, start small" loading="lazy"><video muted loop playsinline preload="none" src="videos/14_chalk_talk.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">14</span><span class="title">Chalk Talk</span>
-      <span class="swatches"><i style="background:#25332d"></i><i style="background:#f2f0e6"></i><i style="background:#8a9a90"></i></span><span class="tag">Hand-drawn</span>
-      <p class="what">Chalk lettering written stroke by stroke, with falling dust, an arrow and a circled word.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/15_charge_up.mp4" data-title="Charge Up">
-    <div class="frame"><img src="assets/posters/15_charge_up.jpg" alt="Green liquid battery with a lightning bolt" loading="lazy"><video muted loop playsinline preload="none" src="videos/15_charge_up.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">15</span><span class="title">Charge Up</span>
-      <span class="swatches"><i style="background:#22c46e"></i><i style="background:#c8ff3d"></i><i style="background:#0b0d10"></i></span><span class="tag">Ad reveals</span>
-      <p class="what">A liquid battery fills with rising bubbles, flashes at 100% and hands off to the product.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/16_ember_invite.mp4" data-title="Ember Invite">
-    <div class="frame"><img src="assets/posters/16_ember_invite.jpg" alt="Gold-foil save-the-date on dark green velvet" loading="lazy"><video muted loop playsinline preload="none" src="videos/16_ember_invite.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">16</span><span class="title">Ember Invite</span>
-      <span class="swatches"><i style="background:#0f2a22"></i><i style="background:#d9b56a"></i><i style="background:#efe6d4"></i></span><span class="tag">Paper reveals</span>
-      <p class="what">A paper note burns away, edge glowing, to reveal a gold-foil save-the-date.</p></div>
-  </article>
-</main>
-
-<h2 class="section films">Experiments <span>17–21 · 8–9 s each</span></h2>
-
-<main class="grid three">
-  <article class="study" tabindex="0" data-src="videos/17_melt.mp4" data-title="Melt">
-    <div class="frame"><img src="assets/posters/17_melt.jpg" alt="Glossy liquid letters spelling form" loading="lazy"><video muted loop playsinline preload="none" src="videos/17_melt.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">17</span><span class="title">Melt</span>
-      <span class="swatches"><i style="background:#ff6a2b"></i><i style="background:#ff3d8b"></i><i style="background:#f3eee6"></i></span><span class="tag">Liquid type</span>
-      <p class="what">Drops merge into a word, it drips, ripples sideways into the next one and finally sets. Lit like real liquid.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/18_time_slice.mp4" data-title="Time Slice">
-    <div class="frame"><img src="assets/posters/18_time_slice.jpg" alt="The word TIME bent and smeared by slit-scan" loading="lazy"><video muted loop playsinline preload="none" src="videos/18_time_slice.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">18</span><span class="title">Time Slice</span>
-      <span class="swatches"><i style="background:#0d0d10"></i><i style="background:#f4efe4"></i><i style="background:#ff4a2e"></i></span><span class="tag">Slit-scan</span>
-      <p class="what">Every strip of the frame shows a different moment, so the spinning word smears and twists through time.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/19_fold.mp4" data-title="Fold">
-    <div class="frame"><img src="assets/posters/19_fold.jpg" alt="A Swiss poster reading unfold, half unfolded on a table" loading="lazy"><video muted loop playsinline preload="none" src="videos/19_fold.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">19</span><span class="title">Fold</span>
-      <span class="swatches"><i style="background:#f5c400"></i><i style="background:#1e3fbf"></i><i style="background:#e8412b"></i></span><span class="tag">Paper engineering</span>
-      <p class="what">A folded note opens into a Swiss poster, then collapses into an accordion, every face shaded as it turns.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/20_signal.mp4" data-title="Signal">
-    <div class="frame"><img src="assets/posters/20_signal.jpg" alt="The word NOISE torn by glitches and RGB split" loading="lazy"><video muted loop playsinline preload="none" src="videos/20_signal.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">20</span><span class="title">Signal</span>
-      <span class="swatches"><i style="background:#b6ff2e"></i><i style="background:#ff2e88"></i><i style="background:#08080a"></i></span><span class="tag">Glitch art</span>
-      <p class="what">Pixel sorting, block shifts, RGB split and VHS tracking tear the word apart, until the signal comes back clean.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/21_ink.mp4" data-title="Ink">
-    <div class="frame"><img src="assets/posters/21_ink.jpg" alt="Blue ink blooming in water" loading="lazy"><video muted loop playsinline preload="none" src="videos/21_ink.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">21</span><span class="title">Ink</span>
-      <span class="swatches"><i style="background:#14205a"></i><i style="background:#5c7bd6"></i><i style="background:#f3f1ec"></i></span><span class="tag">Fluid simulation</span>
-      <p class="what">Drops bloom in water, curl into marbled tendrils, then the ink gathers into a single word.</p></div>
-  </article>
-</main>
-
-<h2 class="section films">Spots <span>22–27 · 16–18 s each</span></h2>
-
-<main class="grid three">
-  <article class="study" tabindex="0" data-src="videos/22_lumen.mp4" data-title="Lumen">
-    <div class="frame"><img src="assets/posters/22_lumen.jpg" alt="Dust gathering into a desk lamp that switches on" loading="lazy"><video muted loop playsinline preload="none" src="videos/22_lumen.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">22</span><span class="title">Lumen</span>
-      <span class="swatches"><i style="background:#f3ede2"></i><i style="background:#ffb070"></i><i style="background:#07080c"></i></span><span class="tag">Particles · smart lamp</span>
-      <p class="what">Dust gathers into a lamp, which lives through dawn, noon and night with its colour temperature, then scatters into its own name.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/23_meridian.mp4" data-title="Meridian">
-    <div class="frame"><img src="assets/posters/23_meridian.jpg" alt="Automatic watch with a blue dial and an open-heart balance wheel" loading="lazy"><video muted loop playsinline preload="none" src="videos/23_meridian.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">23</span><span class="title">Meridian</span>
-      <span class="swatches"><i style="background:#d9b26c"></i><i style="background:#1c2b4f"></i><i style="background:#0b0b0c"></i></span><span class="tag">Mechanical · watch</span>
-      <p class="what">Macro of a ticking movement, then a pull back through the open-heart dial to the whole watch. Every gear turns on the beat.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/24_wayfare.mp4" data-title="Wayfare">
-    <div class="frame"><img src="assets/posters/24_wayfare.jpg" alt="Paper-cut islands with palm trees and a sailboat" loading="lazy"><video muted loop playsinline preload="none" src="videos/24_wayfare.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">24</span><span class="title">Wayfare</span>
-      <span class="swatches"><i style="background:#f2664f"></i><i style="background:#4db6c6"></i><i style="background:#1a2a4c"></i></span><span class="tag">Paper-cut parallax · travel</span>
-      <p class="what">A pop-up world in paper layers: mountains, islands and a city at night, then a boarding pass flips to anywhere.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/25_crumb.mp4" data-title="Crumb">
-    <div class="frame"><img src="assets/posters/25_crumb.jpg" alt="Cartoon burger stacked on a plate with melting cheese" loading="lazy"><video muted loop playsinline preload="none" src="videos/25_crumb.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">25</span><span class="title">Crumb</span>
-      <span class="swatches"><i style="background:#ffc83a"></i><i style="background:#e8402f"></i><i style="background:#2a1810"></i></span><span class="tag">Sticker style · food delivery</span>
-      <p class="what">A burger stacks itself with squash and stretch, rides a scooter across a map, then the menu and an order button.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/26_atlas.mp4" data-title="Atlas">
-    <div class="frame"><img src="assets/posters/26_atlas.jpg" alt="Dot-matrix world map with glowing routes and KPI cards" loading="lazy"><video muted loop playsinline preload="none" src="videos/26_atlas.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">26</span><span class="title">Atlas</span>
-      <span class="swatches"><i style="background:#5ce1e6"></i><i style="background:#ffb547"></i><i style="background:#060a15"></i></span><span class="tag">Dot globe · data platform</span>
-      <p class="what">A dot-matrix globe with live routes peels open into a flat map, then the same dots stack into a bar chart and the logo.</p></div>
-  </article>
-
-  <article class="study" tabindex="0" data-src="videos/27_northbound.mp4" data-title="Northbound">
-    <div class="frame"><img src="assets/posters/27_northbound.jpg" alt="Words wrapped around rotating 3D cylinders" loading="lazy"><video muted loop playsinline preload="none" src="videos/27_northbound.mp4"></video><span class="play">Play with sound</span></div>
-    <div class="caption"><span class="no">27</span><span class="title">Northbound</span>
-      <span class="swatches"><i style="background:#d4ff3a"></i><i style="background:#f4f4f0"></i><i style="background:#0b0b0d"></i></span><span class="tag">3D type · studio reel</span>
-      <p class="what">Type in true perspective: a tunnel of words, rotating type cylinders, a Swiss index, then the wordmark.</p></div>
-  </article>
-</main>
-
-<footer>
-  <span>1920 × 1080</span>
-  <span>graphicVideos — 2026</span>
+<footer class="mono">
+  <span>© 2026 graphicVideos</span>
+  <span>Every frame & sound made in code</span>
+  <a href="#top">Back to top ↑</a>
 </footer>
 
-<dialog id="viewer" aria-label="Video player">
+<dialog id="player" aria-label="Video player">
+  <div class="ptop mono"><span id="pcount">01 / 27</span><span id="ptag"></span><button type="button" id="pclose">Close · Esc</button></div>
   <video controls playsinline></video>
-  <div class="bar"><span id="viewer-title"></span><button type="button" id="close">Close · Esc</button></div>
+  <div class="pbot"><div><h6 id="ptitle"></h6><p id="pdesc"></p></div>
+    <div class="pnav"><button type="button" id="pprev" aria-label="Previous">←</button><button type="button" id="pnext" aria-label="Next">→</button></div></div>
 </dialog>
 
 <script>
-  const viewer = document.getElementById('viewer');
-  const big = viewer.querySelector('video');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canHover = matchMedia('(hover: hover)').matches;
+const W = [
+  ["01","tessera","Tessera","studies","Mosaic",10,["#cc5438","#1f4f59","#e3a438"],"Tiles laid by hand, a flip wave, subdivision into finer tesserae, then carried off by the wind."],
+  ["02","kinetic","Kinetic","studies","Kinetic type",10,["#f2f0eb","#121212","#e8331c"],"Stretch, squash, spin, repeat, stop: every word does what it says."],
+  ["03","cut_and_paste","Cut & Paste","studies","Collage",10,["#ff54a3","#0d78bf","#ffdb1f"],"Stop-motion on twelves, torn paper, riso overprint, halftone and rubber stamps."],
+  ["04","optics","Optics","studies","Op-art",10,["#101010","#f1efe8"],"Warped stripes, moiré, a vortex, and a word that only exists while it moves."],
+  ["05","arcline","Arcline","films","Launch film · data platform",20,["#6e56ff","#3de0ff","#d4ff3f"],"Merging metaballs, a bento dashboard, a network globe, beat-cut type and a particle logo reveal."],
+  ["06","showreel","Showreel","films","Motion reel",32,["#ff4f1f","#0a0a0f","#f1ede4"],"Seven chapters: kinetic type, geometry, a 3D point cloud, a data story and a beat-cut montage."],
+  ["07","dial_picker","Dial Picker","clips","Lists & pickers",8,["#2f55ff","#151515","#ece8e1"],"A drum picker spins with momentum and snaps to the right word. Every item ticks as it passes."],
+  ["08","phone_trio","Phone Trio","clips","Multi-phone layouts",10,["#f2a541","#2e6b4f","#171614"],"Three phones fan in with live screens: a feed, an activity ring and a chat. Then the hero takes over."],
+  ["09","sticker_bomb","Sticker Bomb","clips","Kinetic type",8,["#ff5a1f","#7cf2c1","#b9a8ff"],"Die-cut stickers slapped down on the beat, then swept away for the last word."],
+  ["10","incoming_call","Incoming Call","clips","Screen demo",9,["#0e1630","#34c77b","#f0524d"],"A call screen rings, gets answered, and a live transcript writes itself."],
+  ["11","spring_wordmark","Spring Wordmark","clips","Logo & end card",8,["#c8553d","#1c1a17","#f1ece4"],"Letters drop on springs, the dot bounces in and becomes the mark, and a CTA settles."],
+  ["12","split_flap","Split-Flap","clips","Text reveal",10,["#ff8a1f","#f3eedf","#1e1e1e"],"A departures board flips, character by character, into a launch teaser."],
+  ["13","film_gate","Film Gate","clips","Overlays",8,["#c2577a","#f39a54","#3b2b5a"],"Super 8: a leader countdown, gate weave, dust, scratches, light leaks and a film burn."],
+  ["14","chalk_talk","Chalk Talk","clips","Hand-drawn",8,["#25332d","#f2f0e6","#8a9a90"],"Chalk lettering written stroke by stroke, with falling dust, an arrow and a circled word."],
+  ["15","charge_up","Charge Up","clips","Ad reveal",9,["#22c46e","#c8ff3d","#0b0d10"],"A liquid battery fills with rising bubbles, flashes at 100% and hands off to the product."],
+  ["16","ember_invite","Ember Invite","clips","Paper reveal",10,["#0f2a22","#d9b56a","#efe6d4"],"A paper note burns away, edge glowing, to reveal a gold-foil save-the-date."],
+  ["17","melt","Melt","experiments","Liquid type",9,["#ff6a2b","#ff3d8b","#f3eee6"],"Drops merge into a word, it drips, ripples into the next one and finally sets. Lit like real liquid."],
+  ["18","time_slice","Time Slice","experiments","Slit-scan",8,["#0d0d10","#f4efe4","#ff4a2e"],"Every strip of the frame shows a different moment, so the spinning word smears through time."],
+  ["19","fold","Fold","experiments","Paper engineering",9,["#f5c400","#1e3fbf","#e8412b"],"A folded note opens into a Swiss poster, then collapses into an accordion, every face shaded as it turns."],
+  ["20","signal","Signal","experiments","Glitch art",8,["#b6ff2e","#ff2e88","#08080a"],"Pixel sorting, block shifts, RGB split and VHS tracking tear the word apart until the signal comes back."],
+  ["21","ink","Ink","experiments","Fluid simulation",9,["#14205a","#5c7bd6","#f3f1ec"],"Drops bloom in water, curl into marbled tendrils, then the ink gathers into a single word."],
+  ["22","lumen","Lumen","spots","Particles · smart lamp",18,["#f3ede2","#ffb070","#07080c"],"Dust gathers into a lamp, which lives through dawn, noon and night, then scatters into its own name."],
+  ["23","meridian","Meridian","spots","Mechanical · watch",18,["#d9b26c","#1c2b4f","#0b0b0c"],"Macro of a ticking movement, then a pull back through the open-heart dial to the whole watch."],
+  ["24","wayfare","Wayfare","spots","Paper-cut parallax · travel",18,["#f2664f","#4db6c6","#1a2a4c"],"A pop-up world in paper layers: mountains, islands and a city at night, then a boarding pass flips to anywhere."],
+  ["25","crumb","Crumb","spots","Sticker style · food delivery",16,["#ffc83a","#e8402f","#2a1810"],"A burger stacks itself with squash and stretch, rides a scooter across a map, then the menu and an order button."],
+  ["26","atlas","Atlas","spots","Dot globe · data platform",18,["#5ce1e6","#ffb547","#060a15"],"A dot-matrix globe with live routes peels open into a flat map, then the dots stack into a chart and the logo."],
+  ["27","northbound","Northbound","spots","3D type · studio reel",18,["#d4ff3a","#f4f4f0","#0b0b0d"],"Type in true perspective: a tunnel of words, rotating type cylinders, a Swiss index, then the wordmark."]
+].map(([no, slug, title, cat, tag, dur, sw, desc]) => ({ no, slug, title, cat, tag, dur, sw, desc,
+  id: no + "_" + slug, src: `videos/${no}_${slug}.mp4`, poster: `assets/posters/${no}_${slug}.jpg`, prev: `assets/previews/${no}_${slug}.mp4` }));
+const byNo = Object.fromEntries(W.map(w => [w.no, w]));
+const ONE = { spots: "Spot", films: "Film", clips: "Clip", experiments: "Experiment", studies: "Study" };
+const CATS = { all: "All", spots: "Spots", films: "Films", clips: "Clips", experiments: "Experiments", studies: "Studies" };
+const FEATURES = [
+  { no: "23", role: "Concept, 3D mechanics, sound", deliver: "18 s hero spot · 1080p60", brief: "A luxury automatic, sold on what you can't usually see. Macro gears tick on the beat before the camera pulls back through the open-heart dial." },
+  { no: "26", role: "Data design, globe, sound", deliver: "18 s launch spot · 1080p60", brief: "A data platform that shows a whole business at once. One system of dots becomes a globe, a map, a chart and finally the logo." },
+  { no: "24", role: "Illustration, parallax, sound", deliver: "18 s app spot · 1080p60", brief: "A travel app that sells the feeling before the ticket. Paper-cut worlds unfold layer by layer, then a boarding pass flips to anywhere." }
+];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hover = matchMedia("(hover: hover)").matches;
+const $ = s => document.querySelector(s);
+const fmt = s => "00:" + String(Math.floor(s)).padStart(2, "0");
+const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-  document.querySelectorAll('.study').forEach(card => {
-    const preview = card.querySelector('video');
-    if (canHover && !calm) {
-      card.addEventListener('mouseenter', () => { preview.play().then(() => card.classList.add('playing')).catch(() => {}); });
-      card.addEventListener('mouseleave', () => { preview.pause(); card.classList.remove('playing'); });
-    }
-    const open = () => {
-      preview.pause(); card.classList.remove('playing');
-      big.src = card.dataset.src;
-      document.getElementById('viewer-title').textContent = card.dataset.title;
-      viewer.showModal(); big.play().catch(() => {});
-    };
-    card.addEventListener('click', open);
-    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+/* clock */
+const clock = $("#clock");
+const tick = () => { clock.textContent = "IST " + new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour12: false }); };
+tick(); setInterval(tick, 1000);
+
+/* hero reel: timecode, scrub and cut names */
+const reel = $("#reel"), tc = $("#tc"), scrub = $("#scrub"), cutname = $("#cutname");
+const CUTS = ["27","01","23","09","26","17","20","24","02","21","22","19","04","25","18","12","15","23","03","13"];
+const hud = () => {
+  const t = reel.currentTime || 0, d = reel.duration || 22;
+  const f = Math.floor((t % 1) * 60), s = Math.floor(t);
+  tc.textContent = `TC 00:00:${String(s).padStart(2, "0")}:${String(f).padStart(2, "0")}`;
+  scrub.style.width = (t / d * 100) + "%";
+  const c = byNo[CUTS[Math.min(CUTS.length - 1, Math.floor(t / 1.1))]];
+  const label = c.no + " " + c.title;
+  if (cutname.textContent !== label) cutname.textContent = label;
+  requestAnimationFrame(hud);
+};
+requestAnimationFrame(hud);
+if (calm) reel.pause();
+
+/* marquee */
+const mq = $("#marquee");
+const words = W.slice().reverse().map((w, i) => `<span class="${i % 3 === 1 ? "serif" : i % 3 === 2 ? "o" : ""}">${esc(w.title)}</span><em></em>`).join("");
+mq.innerHTML = words + words;
+
+/* features */
+const feats = $("#features");
+FEATURES.forEach(f => {
+  const w = byNo[f.no];
+  const node = el(`<article class="feature reveal" tabindex="0" data-no="${w.no}">
+    <div class="fmedia"><img src="${w.poster}" alt="" loading="lazy"><video muted loop playsinline preload="none" src="assets/previews/hd_${w.id}.mp4"></video><span class="tc mono">${w.no} · ${fmt(w.dur)}</span></div>
+    <div class="fbody"><span class="num mono">No. ${w.no} — ${esc(w.tag)}</span>
+      <h3>${esc(w.title)}<span class="serif">.</span></h3><p>${esc(f.brief)}</p>
+      <dl class="credits mono"><dt>Role</dt><dd>${esc(f.role)}</dd><dt>Deliverable</dt><dd>${esc(f.deliver)}</dd><dt>Client</dt><dd>Spec, fictional brand</dd></dl>
+      <div class="pal">${w.sw.map(c => `<i style="background:${c}"></i>`).join("")}</div></div></article>`);
+  feats.appendChild(node);
+});
+if (!calm) {
+  const fio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target.querySelector("video");
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { threshold: .45 });
+  document.querySelectorAll(".feature").forEach(f => fio.observe(f));
+}
+
+/* archive */
+const grid = $("#grid"), list = $("#list"), order = W.slice().reverse();
+order.forEach(w => {
+  const wide = w.cat === "spots" || w.cat === "films";
+  grid.appendChild(el(`<article class="card${wide ? " wide" : ""}" tabindex="0" data-no="${w.no}" data-cat="${w.cat}">
+    <div class="thumb"><img src="${w.poster}" alt="${esc(w.title)}" loading="lazy"><video muted loop playsinline preload="none" src="${w.prev}"></video>
+      <span class="badge l mono">${ONE[w.cat]}</span><span class="badge r mono">${fmt(w.dur)}</span><i class="prog"></i></div>
+    <div class="meta"><span class="n mono">${w.no}</span><h4>${esc(w.title)}</h4><span class="sw">${w.sw.map(c => `<i style="background:${c}"></i>`).join("")}</span>
+      <span class="t mono">${esc(w.tag)}</span><p>${esc(w.desc)}</p></div></article>`));
+  list.appendChild(el(`<div class="row" tabindex="0" data-no="${w.no}" data-cat="${w.cat}"><span class="n mono">${w.no}</span><span class="ti">${esc(w.title)}</span>
+    <span class="k2 mono">${esc(w.tag)}</span><span class="c mono">${CATS[w.cat]}</span><span class="d mono">${fmt(w.dur)}</span></div>`));
+});
+if (hover && !calm) document.querySelectorAll(".card").forEach(c => {
+  const v = c.querySelector("video"), p = c.querySelector(".prog");
+  let raf;
+  const step = () => { if (v.duration) p.style.width = (v.currentTime / v.duration * 100) + "%"; raf = requestAnimationFrame(step); };
+  c.addEventListener("mouseenter", () => { v.play().then(() => c.classList.add("playing")).catch(() => {}); raf = requestAnimationFrame(step); });
+  c.addEventListener("mouseleave", () => { v.pause(); c.classList.remove("playing"); cancelAnimationFrame(raf); p.style.width = 0; });
+});
+
+/* filters + view toggle */
+const filters = $("#filters"), countlabel = $("#countlabel");
+let current = "all";
+Object.entries(CATS).forEach(([k, name]) => {
+  const n = k === "all" ? W.length : W.filter(w => w.cat === k).length;
+  filters.appendChild(el(`<button type="button" class="chip mono" data-cat="${k}" aria-pressed="${k === "all"}">${name}<sup>${n}</sup></button>`));
+});
+const visible = () => order.filter(w => current === "all" || w.cat === current);
+filters.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  current = b.dataset.cat;
+  filters.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  document.querySelectorAll(".card, .row").forEach(x => x.classList.toggle("hide", current !== "all" && x.dataset.cat !== current));
+  const n = visible().length; countlabel.textContent = n + (n === 1 ? " piece" : " pieces");
+});
+document.querySelectorAll(".views button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".views button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("#work").classList.toggle("as-list", b.dataset.view === "list");
+}));
+
+/* list hover preview that follows the cursor */
+const flt = $("#float"), fv = flt.querySelector("video");
+let fx = 0, fy = 0, tx = 0, ty = 0;
+if (hover && !calm) {
+  list.addEventListener("mousemove", e => { tx = e.clientX + 200; ty = e.clientY; });
+  list.querySelectorAll(".row").forEach(r => r.addEventListener("mouseenter", () => {
+    const w = byNo[r.dataset.no];
+    if (!fv.src.endsWith(w.prev)) { fv.src = w.prev; }
+    fv.play().catch(() => {}); flt.classList.add("on");
+  }));
+  list.addEventListener("mouseleave", () => { flt.classList.remove("on"); fv.pause(); });
+  const follow = () => { fx += (tx - fx) * .14; fy += (ty - fy) * .14; flt.style.left = fx + "px"; flt.style.top = fy + "px"; requestAnimationFrame(follow); };
+  follow();
+}
+
+/* custom cursor */
+const cur = $(".cursor");
+if (hover && !calm) {
+  let cx = innerWidth / 2, cy = innerHeight / 2, mx = cx, my = cy;
+  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
+  const loop = () => { cx += (mx - cx) * .22; cy += (my - cy) * .22; cur.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`; requestAnimationFrame(loop); };
+  loop();
+  document.addEventListener("mouseover", e => {
+    const t = e.target.closest(".card, .feature, .row, .hero");
+    cur.classList.toggle("big", !!t && !e.target.closest(".btn, a, button"));
   });
+} else cur.remove();
 
-  const root = document.documentElement, tbtn = document.getElementById('theme');
-  const sysDark = matchMedia('(prefers-color-scheme: dark)');
-  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches;
-  const label = () => { tbtn.textContent = isDark() ? 'Light' : 'Dark'; };
-  tbtn.addEventListener('click', () => {
-    root.dataset.theme = isDark() ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-    label();
-  });
-  sysDark.addEventListener('change', label); label();
+/* player */
+const player = $("#player"), pv = player.querySelector("video");
+let pIndex = 0, pList = W;
+const show = i => {
+  pIndex = (i + pList.length) % pList.length;
+  const w = pList[pIndex];
+  pv.src = w.src; pv.play().catch(() => {});
+  $("#ptitle").textContent = w.title; $("#pdesc").textContent = w.desc;
+  $("#ptag").textContent = `${CATS[w.cat]} · ${w.tag}`;
+  $("#pcount").textContent = `${w.no} / ${String(W.length).padStart(2, "0")}`;
+};
+const openNo = (no, fromList) => {
+  pList = fromList || W;
+  document.querySelectorAll(".card.playing").forEach(c => { c.classList.remove("playing"); c.querySelector("video").pause(); });
+  reel.pause();
+  if (!player.open) player.showModal();
+  show(pList.findIndex(w => w.no === no));
+};
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-open], .card, .feature, .row");
+  if (!t && e.target.closest(".hero") && !e.target.closest("a, button")) return openNo("06");
+  if (!t || player.contains(t)) return;
+  if (t.dataset.open) return openNo(t.dataset.open);
+  openNo(t.dataset.no, t.matches(".card, .row") ? visible() : W);
+});
+document.addEventListener("keydown", e => {
+  if (player.open) {
+    if (e.key === "ArrowRight") { e.preventDefault(); show(pIndex + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(pIndex - 1); }
+    return;
+  }
+  const t = e.target.closest && e.target.closest(".card, .feature, .row");
+  if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); }
+});
+$("#pnext").addEventListener("click", () => show(pIndex + 1));
+$("#pprev").addEventListener("click", () => show(pIndex - 1));
+$("#pclose").addEventListener("click", () => player.close());
+player.addEventListener("click", e => { if (e.target === player) player.close(); });
+pv.addEventListener("ended", () => show(pIndex + 1));
+player.addEventListener("close", () => { pv.pause(); pv.removeAttribute("src"); pv.load(); if (!calm) reel.play().catch(() => {}); });
 
-  const shut = () => viewer.close();
-  document.getElementById('close').addEventListener('click', shut);
-  viewer.addEventListener('click', e => { if (e.target === viewer) shut(); });
-  viewer.addEventListener('close', () => { big.pause(); big.removeAttribute('src'); big.load(); });
+/* reveals, counters, render meter */
+const counters = new Set(document.querySelectorAll("[data-count]"));
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in"); io.unobserve(e.target);
+}), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(r => io.observe(r));
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  cio.unobserve(e.target);
+  const b = e.target, end = +b.dataset.count, t0 = performance.now(), D = calm ? 0 : 1600;
+  const run = now => { const k = D ? Math.min(1, (now - t0) / D) : 1, v = Math.round(end * (1 - Math.pow(1 - k, 4)));
+    b.textContent = v.toLocaleString("en-US"); if (k < 1) requestAnimationFrame(run); };
+  requestAnimationFrame(run);
+}), { threshold: .6 });
+counters.forEach(c => cio.observe(c));
+const rl = $("#rlabel"), rm = $("#rmeter");
+let fr = 0;
+setInterval(() => { if (calm) { fr = 1080; } else fr = (fr + 7) % 1081;
+  rl.textContent = fr >= 1080 ? "Render complete · 1080 / 1080" : `Rendering frame ${fr} / 1080`; rm.style.width = (fr / 1080 * 100) + "%"; }, 50);
 </script>
 </body>
 </html>
