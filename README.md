@@ -1,4 +1,4 @@
-# graphicVideos — July & August 2026
+# graphicVideos — 2026
 
 **Watch them here → https://agayushh.github.io/graphicVideos/**
 
