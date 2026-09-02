@@ -3,3 +3,5 @@ __pycache__/
 videos/*.wav
 *.png
 !spots/land_mask.png
+fanedits/*.raw
+fanedits/*.mp4

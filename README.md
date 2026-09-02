@@ -114,6 +114,10 @@ python3 optics.py
 python3 optics.py --stills 2.5,6.0,8.6   # preview single frames as PNG
 ```
 
+## Fan edit
+
+[**Loser**](videos/28_loser.mp4): a 30 s landscape fan edit of Tame Impala's *Loser*, cut at 83 BPM from the song's first note. The official video's footage is run through line engraving, halftone, risograph duotone, photocopy, colour windows cut by giant letterforms, time-echo trails, a pop-art grid, torn-paper wipes and a film burn. The song and footage belong to their owners; `fanedits/loser.py` renders it from your own copy of the video.
+
 ## Layout
 
 ```
@@ -130,6 +134,8 @@ clips/
 spots/
   lumen.py  meridian.py  wayfare.py  crumb.py  atlas.py  northbound.py
   land_mask.png  world land mask used by Atlas
+fanedits/
+  loser.py       Loser fan edit: the official video's footage through print processes
 films/
   reel.py  audio.py          the showreel and its soundtrack
   arcline.py  arcline_audio.py  the Arcline launch film and its soundtrack
@@ -139,6 +145,7 @@ videos/
   07_dial_picker.mp4 … 16_ember_invite.mp4
   17_melt.mp4 … 21_ink.mp4
   22_lumen.mp4 … 27_northbound.mp4
+  28_loser.mp4   fan edit (not on the site)
 index.html     the portfolio site (GitHub Pages, served from main)
 assets/posters/   still frames used as video posters
 assets/previews/  640×360 muted loops for hover previews, 720p for the selected spots
