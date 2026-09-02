@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>graphicVideos — motion design, built frame by frame</title>
-<meta name="description" content="27 motion pieces: spots, films, clips, studies and experiments. Every frame and every sound built in code.">
+<meta name="description" content="28 motion pieces: spots, films, clips, studies, experiments and a fan edit. Every original frame and sound built in code.">
 <meta property="og:title" content="graphicVideos — motion design, built frame by frame">
 <meta property="og:description" content="Spots, films, clips, studies and experiments. 1080p60, no stock footage, no stock audio.">
 <meta property="og:image" content="assets/posters/23_meridian.jpg">
@@ -311,7 +311,7 @@
   <div class="hero-copy">
     <h1><span class="ln"><span>Motion,</span></span><span class="ln"><span><span class="serif">built</span> frame</span></span><span class="ln"><span>by frame.</span></span></h1>
     <div class="hero-side">
-      <p>Brand spots, launch films and motion systems. Every frame is drawn in code and every sound is synthesised, with no stock footage and no timeline.</p>
+      <p>Brand spots, launch films and motion systems. Every frame is drawn in code and every sound is synthesised, with no stock footage and no timeline. The one exception, a fan edit of a music video, is marked as such.</p>
       <div class="btns">
         <button class="btn solid" type="button" data-open="06"><span class="tri"></span>Watch showreel</button>
         <a class="btn" href="#work">All work ↓</a>
@@ -329,11 +329,11 @@
     <h2 class="reveal">Design that <span class="serif">moves</span> people.</h2>
     <div class="reveal">
       <p>graphicVideos is a motion practice for brands that need to be seen. Kinetic type, product films, data stories and logo systems, all designed to the frame and timed to the beat.</p>
-      <p>Each piece below is a self-initiated brief for a fictional brand, with its own palette, sound and edit, rendered at full HD and sixty frames a second.</p>
+      <p>Each piece below is a self-initiated brief for a fictional brand, with its own palette, sound and edit, rendered at full HD and sixty frames a second. The fan edit is the exception: a music video's own footage and song, re-cut.</p>
     </div>
   </div>
   <div class="stats">
-    <div class="stat"><b data-count="27">0</b><span class="mono">Pieces</span></div>
+    <div class="stat"><b data-count="28">0</b><span class="mono">Pieces</span></div>
     <div class="stat"><b data-count="22620">0</b><span class="mono">Frames rendered</span></div>
     <div class="stat"><b data-count="377">0</b><span class="mono">Seconds of motion</span></div>
     <div class="stat"><b data-count="0">0</b><span class="mono">Stock assets</span></div>
@@ -346,7 +346,7 @@
 </section>
 
 <section id="work" class="archive">
-  <div class="eyebrow mono"><span><b>02</b> — Index</span><span id="countlabel">27 pieces</span></div>
+  <div class="eyebrow mono"><span><b>02</b> — Index</span><span id="countlabel">28 pieces</span></div>
   <div class="bar">
     <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
     <div class="views mono" role="group" aria-label="Layout"><button type="button" aria-pressed="true" data-view="grid">Grid</button><button type="button" aria-pressed="false" data-view="list">List</button></div>
@@ -398,12 +398,12 @@
 
 <footer class="mono">
   <span>© 2026 graphicVideos</span>
-  <span>Every frame & sound made in code</span>
+  <span>Original frames & sound made in code</span>
   <a href="#top">Back to top ↑</a>
 </footer>
 
 <dialog id="player" aria-label="Video player">
-  <div class="ptop mono"><span id="pcount">01 / 27</span><span id="ptag"></span><button type="button" id="pclose">Close · Esc</button></div>
+  <div class="ptop mono"><span id="pcount">01 / 28</span><span id="ptag"></span><button type="button" id="pclose">Close · Esc</button></div>
   <video controls playsinline></video>
   <div class="pbot"><div><h6 id="ptitle"></h6><p id="pdesc"></p></div>
     <div class="pnav"><button type="button" id="pprev" aria-label="Previous">←</button><button type="button" id="pnext" aria-label="Next">→</button></div></div>
@@ -437,12 +437,13 @@ const W = [
   ["24","wayfare","Wayfare","spots","Paper-cut parallax · travel",18,["#f2664f","#4db6c6","#1a2a4c"],"A pop-up world in paper layers: mountains, islands and a city at night, then a boarding pass flips to anywhere."],
   ["25","crumb","Crumb","spots","Sticker style · food delivery",16,["#ffc83a","#e8402f","#2a1810"],"A burger stacks itself with squash and stretch, rides a scooter across a map, then the menu and an order button."],
   ["26","atlas","Atlas","spots","Dot globe · data platform",18,["#5ce1e6","#ffb547","#060a15"],"A dot-matrix globe with live routes peels open into a flat map, then the dots stack into a chart and the logo."],
-  ["27","northbound","Northbound","spots","3D type · studio reel",18,["#d4ff3a","#f4f4f0","#0b0b0d"],"Type in true perspective: a tunnel of words, rotating type cylinders, a Swiss index, then the wordmark."]
+  ["27","northbound","Northbound","spots","3D type · studio reel",18,["#d4ff3a","#f4f4f0","#0b0b0d"],"Type in true perspective: a tunnel of words, rotating type cylinders, a Swiss index, then the wordmark."],
+  ["28","loser","Loser","fanedits","Fan edit · Tame Impala",30,["#db2b1c","#1f409e","#ede7d9"],"Tame Impala's Loser, cut on the beat at 83 BPM through line engraving, halftone, risograph, photocopy, letterform windows and a film burn. Unofficial fan edit; song and footage © Tame Impala and their label."]
 ].map(([no, slug, title, cat, tag, dur, sw, desc]) => ({ no, slug, title, cat, tag, dur, sw, desc,
   id: no + "_" + slug, src: `videos/${no}_${slug}.mp4`, poster: `assets/posters/${no}_${slug}.jpg`, prev: `assets/previews/${no}_${slug}.mp4` }));
 const byNo = Object.fromEntries(W.map(w => [w.no, w]));
-const ONE = { spots: "Spot", films: "Film", clips: "Clip", experiments: "Experiment", studies: "Study" };
-const CATS = { all: "All", spots: "Spots", films: "Films", clips: "Clips", experiments: "Experiments", studies: "Studies" };
+const ONE = { spots: "Spot", films: "Film", clips: "Clip", experiments: "Experiment", studies: "Study", fanedits: "Fan edit" };
+const CATS = { all: "All", spots: "Spots", films: "Films", clips: "Clips", experiments: "Experiments", studies: "Studies", fanedits: "Fan edits" };
 const FEATURES = [
   { no: "23", role: "Concept, 3D mechanics, sound", deliver: "18 s hero spot · 1080p60", brief: "A luxury automatic, sold on what you can't usually see. Macro gears tick on the beat before the camera pulls back through the open-heart dial." },
   { no: "26", role: "Data design, globe, sound", deliver: "18 s launch spot · 1080p60", brief: "A data platform that shows a whole business at once. One system of dots becomes a globe, a map, a chart and finally the logo." },
@@ -504,7 +505,7 @@ if (!calm) {
 /* archive */
 const grid = $("#grid"), list = $("#list"), order = W.slice().reverse();
 order.forEach(w => {
-  const wide = w.cat === "spots" || w.cat === "films";
+  const wide = w.cat === "spots" || w.cat === "films" || w.cat === "fanedits";
   grid.appendChild(el(`<article class="card${wide ? " wide" : ""}" tabindex="0" data-no="${w.no}" data-cat="${w.cat}">
     <div class="thumb"><img src="${w.poster}" alt="${esc(w.title)}" loading="lazy"><video muted loop playsinline preload="none" src="${w.prev}"></video>
       <span class="badge l mono">${ONE[w.cat]}</span><span class="badge r mono">${fmt(w.dur)}</span><i class="prog"></i></div>

@@ -145,7 +145,7 @@ videos/
   07_dial_picker.mp4 … 16_ember_invite.mp4
   17_melt.mp4 … 21_ink.mp4
   22_lumen.mp4 … 27_northbound.mp4
-  28_loser.mp4   fan edit (not on the site)
+  28_loser.mp4   fan edit (on the site under Fan edits)
 index.html     the portfolio site (GitHub Pages, served from main)
 assets/posters/   still frames used as video posters
 assets/previews/  640×360 muted loops for hover previews, 720p for the selected spots
