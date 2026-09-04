@@ -90,6 +90,6 @@ def main(render_frame, dur, fps, name, make_audio):
                            "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
                            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", out],
                           stdin=subprocess.PIPE)
-    with Pool(os.cpu_count() - 1) as pool:
+    with Pool(int(os.environ.get("RENDER_PROCS", os.cpu_count() - 1))) as pool:
         for b in pool.imap(render_frame, range(N), chunksize=2): ff.stdin.write(b)
     ff.stdin.close(); ff.wait(); print("done", out)
