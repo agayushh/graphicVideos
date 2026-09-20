@@ -5,3 +5,5 @@ videos/*.wav
 !spots/land_mask.png
 fanedits/*.raw
 fanedits/*.mp4
+!assets/favicon-32.png
+!assets/apple-touch-icon.png

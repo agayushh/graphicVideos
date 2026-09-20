@@ -53,6 +53,23 @@ Six 16–18 second spots for fictional brands, each built around one technique.
 | 26 | [**Atlas**](videos/26_atlas.mp4) | Dot globe · data platform | A dot-matrix globe with live routes peels open into a flat map, then the same dots stack into a bar chart and the logo. |
 | 27 | [**Northbound**](videos/27_northbound.mp4) | 3D type · studio reel | Type in true perspective: a tunnel of words, rotating type cylinders, a Swiss index, then the wordmark. |
 
+### Lab
+
+Ten 12–14 second pieces, each pushing one technique further: 3D shading, refraction, particles, physics and product UI.
+
+| # | Piece | Technique | What happens |
+|---|-------|-----------|--------------|
+| 29 | [**Onion Skin**](videos/29_onion_skin.mp4) | Animation principles | A ball bounces across an animator's desk with onion skins and a spacing chart, then lands as the dot of the i in "timing". |
+| 30 | [**Bento**](videos/30_bento.mp4) | Layout system | One panel springs apart into nine live app widgets, rearranges into two bento layouts, then collapses into a wordmark. |
+| 31 | [**Iris**](videos/31_iris.mp4) | 3D · iridescent glass | A thin-film iridescent blob shatters into cubes that build a tunnel to fly through, then collapses into a glowing sphere. |
+| 32 | [**Galaxy**](videos/32_galaxy.mp4) | Particles | A point ignites into a 20,000-star spiral galaxy, warps into streaks and converges into a wordmark. |
+| 33 | [**Domino**](videos/33_domino.mp4) | Chain reaction | A spiral of 500 dominoes falls faster and faster; the camera rises to reveal the word they spell. |
+| 34 | [**Palette**](videos/34_palette.mp4) | Product demo | A command palette opens, fuzzy-filters as you type, sends an invite, then flips the UI to dark mode. |
+| 35 | [**Goo**](videos/35_goo.mp4) | Liquid UI | Metaball microinteractions: toggle, tab droplet, like burst, download ring and pull-to-refresh. |
+| 36 | [**Ribbon**](videos/36_ribbon.mp4) | 3D typography | A type-printed ribbon loops through space, then unwinds into a flat band and a poster lockup. |
+| 37 | [**Refract**](videos/37_refract.mp4) | Glass refraction | Fluted glass, a lens, a slab and a prism refract a Swiss poster, with dispersion and caustics. |
+| 38 | [**Neon**](videos/38_neon.mp4) | Neon and reflections | A neon sign lights up tube by tube on a rainy wall, reflected in wet asphalt. |
+
 All four studies are 1920×1080. Tessera, Kinetic and Optics run at 60 fps; Cut & Paste runs at 24 fps, animated on twelves.
 
 ## Notes on each study
@@ -99,6 +116,17 @@ python3 atlas.py --stills 3,8.2,13.6    # preview frames
 
 The land shapes in Atlas come from Natural Earth's 110m land layer (public domain), rasterised to `spots/land_mask.png`.
 
+## The lab
+
+`lab/` holds the ten lab pieces, on the same pipeline:
+
+```bash
+cd lab
+python3 iris.py                         # writes videos/31_iris.mp4
+RENDER_PROCS=4 python3 refract.py       # limit worker processes
+python3 neon.py --stills 2,7,12         # preview frames
+```
+
 ## Render it yourself
 
 Requirements: Python 3.10+, `ffmpeg`, and the fonts URW Gothic, URW Bookman, C059, Nimbus Sans / Nimbus Sans Narrow and Courier 10 Pitch (these ship with most Linux distributions through the `fonts-urw-base35` package).
@@ -136,6 +164,9 @@ spots/
   land_mask.png  world land mask used by Atlas
 fanedits/
   loser.py       Loser fan edit: the official video's footage through print processes
+lab/
+  onion_skin.py  bento.py  iris.py  galaxy.py  domino.py
+  palette.py  goo.py  ribbon.py  refract.py  neon.py
 films/
   reel.py  audio.py          the showreel and its soundtrack
   arcline.py  arcline_audio.py  the Arcline launch film and its soundtrack
@@ -146,8 +177,10 @@ videos/
   17_melt.mp4 … 21_ink.mp4
   22_lumen.mp4 … 27_northbound.mp4
   28_loser.mp4   fan edit (on the site under Fan edits)
+  29_onion_skin.mp4 … 38_neon.mp4   the lab
 index.html     the portfolio site (GitHub Pages, served from main)
 assets/posters/   still frames used as video posters
 assets/previews/  640×360 muted loops for hover previews, 720p for the selected spots
 assets/reel.mp4   22 s beat-cut montage that plays behind the hero
+favicon.ico, assets/favicon.svg   site icon
 ```
